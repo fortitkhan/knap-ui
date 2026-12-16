@@ -167,3 +167,5 @@ export const MotionDurationFast = "120ms";
 export const MotionDurationBase = "200ms";
 export const MotionDurationSlow = "320ms";
 export const MotionEasingStandard = [0.2, 0, 0, 1];
+export const CornerShape = "superellipse(1.5)"; // Сквирклы. В Figma: corner smoothing 60%. В CSS: corner-shape, где поддерживается; иначе обычное скругление
+export const CornerSmoothing = 0.6; // Corner smoothing в Figma (60%, как в iOS)

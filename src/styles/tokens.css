@@ -86,6 +86,8 @@
   --knap-motion-duration-base: 0.2s;
   --knap-motion-duration-slow: 0.32s;
   --knap-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --knap-corner-shape: superellipse(1.5); /** Сквирклы. В Figma: corner smoothing 60%. В CSS: corner-shape, где поддерживается; иначе обычное скругление */
+  --knap-corner-smoothing: 0.6; /** Corner smoothing в Figma (60%, как в iOS) */
   --knap-semantic-color-text-primary: var(--knap-primitive-color-neutral-900);
   --knap-semantic-color-text-secondary: var(--knap-primitive-color-neutral-600);
   --knap-semantic-color-text-tertiary: var(--knap-primitive-color-neutral-500);

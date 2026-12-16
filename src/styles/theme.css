@@ -155,3 +155,17 @@
     }
   }
 }
+
+/*
+ * Сквирклы (сглаженные углы, как corner smoothing 60% в Figma).
+ * Работает в браузерах с поддержкой corner-shape; в остальных — обычное скругление.
+ * Не применяем к rounded-lg (кнопки, они почти «таблетки») и rounded-full.
+ */
+@supports (corner-shape: squircle) {
+  @layer base {
+    .rounded-xs, .rounded-sm, .rounded-md, .rounded-xl,
+    [class*="rounded-xs"], [class*="rounded-sm"], [class*="rounded-md"], [class*="rounded-xl"] {
+      corner-shape: var(--knap-corner-shape);
+    }
+  }
+}

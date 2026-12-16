@@ -77,6 +77,7 @@ import { Button, Field, FieldLabel, Input, DataTable, Badge } from "@knap/ui"
 - Зелёный цвет — только «успех».
 - `IconButton` требует `aria-label`.
 - Анимации отключаются при `prefers-reduced-motion`.
+- Сквирклы: в Figma corner smoothing 60%, в CSS `corner-shape` (токен `corner.shape`). Где браузер не поддерживает, остаётся обычное скругление. Кнопки и `rounded-full` не затрагиваются.
 - Анимированные иконки: [lucide-animated](https://lucide-animated.com) (MIT), только для акцентов.
 
 ## Как менять
