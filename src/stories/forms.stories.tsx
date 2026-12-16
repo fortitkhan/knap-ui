@@ -69,8 +69,7 @@ const services = [
   { value: "pension", label: "Назначение пенсии" },
 ]
 
-export const Списки: S = {
-  render: () => {
+function ListsDemo() {
     const [d, setD] = useState<Date>()
     return (
       <div className="grid max-w-md gap-5">
@@ -88,8 +87,9 @@ export const Списки: S = {
         </Field>
       </div>
     )
-  },
 }
+
+export const Списки: S = { render: () => <ListsDemo /> }
 
 export const Календарь: S = { render: () => <Calendar mode="single" className="w-fit rounded-md border border-line" /> }
 

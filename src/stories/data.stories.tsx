@@ -45,8 +45,7 @@ const columns: ColumnDef<Doc>[] = [
   },
 ]
 
-export const Таблица: S = {
-  render: () => {
+function TableDemo() {
     const [p, setP] = useState(1)
     return (
       <div className="flex flex-col gap-4">
@@ -54,8 +53,9 @@ export const Таблица: S = {
         <Pagination page={p} total={12} onPageChange={setP} className="self-end" />
       </div>
     )
-  },
 }
+
+export const Таблица: S = { render: () => <TableDemo /> }
 
 export const ПустаяТаблица: S = {
   render: () => (

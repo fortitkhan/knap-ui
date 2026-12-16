@@ -20,8 +20,7 @@ export const Сообщения: S = {
   ),
 }
 
-export const Уведомления: S = {
-  render: () => {
+function ToastDemo() {
     const toast = useToast()
     return (
       <div className="flex gap-2">
@@ -30,8 +29,9 @@ export const Уведомления: S = {
         <Button variant="danger" onClick={() => toast.add({ title: "Ошибка загрузки", type: "danger" })}>Ошибка</Button>
       </div>
     )
-  },
 }
+
+export const Уведомления: S = { render: () => <ToastDemo /> }
 
 export const Прогресс: S = {
   render: () => (
