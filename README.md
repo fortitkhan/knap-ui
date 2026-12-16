@@ -1,0 +1,108 @@
+# @knap/ui — дизайн-система КНАП
+
+Токены, тема и React-компоненты КНАП. Основа: [shadcn/ui](https://ui.shadcn.com) на [Base UI](https://base-ui.com), стили на Tailwind CSS v4, иконки [Lucide](https://lucide.dev).
+
+- Figma-библиотека: «КНАП — Дизайн-система» (команда «Кнопка»)
+- Единый источник правды: `tokens/tokens.json` (формат W3C DTCG)
+- Витрина компонентов: Storybook (`npm run storybook`)
+
+## Как это устроено
+
+```
+tokens/tokens.json ──Style Dictionary──► src/styles/tokens.css   (--knap-* переменные)
+                                    └──► src/tokens/tokens.js     (те же значения для TS)
+src/styles/theme.css  — связывает токены с Tailwind и стандартными именами shadcn/ui
+src/components/ui/*   — компоненты (код наш, его можно менять)
+```
+
+Цвета, радиусы, тени и шрифты нигде не пишутся вручную. Компоненты используют только классы темы: `bg-action`, `text-fg-secondary`, `border-line-input`, `rounded-lg`, `h-control-m` и т. д.
+
+## Подключение в проект
+
+Требования: React 19+, Tailwind CSS v4.
+
+```bash
+npm i @knap/ui
+```
+
+В главном CSS-файле приложения:
+
+```css
+@import "tailwindcss";
+@import "@knap/ui/theme.css";
+@source "../node_modules/@knap/ui/dist"; /* чтобы Tailwind увидел классы компонентов */
+```
+
+Один раз в корне приложения:
+
+```tsx
+import { TooltipProvider, ToastProvider } from "@knap/ui"
+
+<TooltipProvider>
+  <ToastProvider>
+    <App />
+  </ToastProvider>
+</TooltipProvider>
+```
+
+Использование:
+
+```tsx
+import { Button, Field, FieldLabel, Input, DataTable, Badge } from "@knap/ui"
+
+<Field>
+  <FieldLabel>ФИО</FieldLabel>
+  <Input placeholder="Иванов Иван Иванович" />
+</Field>
+<Button variant="primary" size="l">Отправить</Button>
+```
+
+Шрифт TT Norms Pro подключите в приложении сами (`@font-face`), пакет его не содержит. Нужна коммерческая лицензия, не Trial.
+
+## Компоненты
+
+| Группа | Компоненты |
+|---|---|
+| Формы | Button, IconButton, Field, Input, Textarea, Select, Combobox, Checkbox, RadioGroup/Radio, Switch, FileUpload, FileItem, DatePicker, Calendar |
+| Данные | DataTable (TanStack Table), Table*, Pagination, Badge, Tag, Avatar, Tooltip, Skeleton, EmptyState, Menu |
+| Навигация | Link, Tabs, Breadcrumbs, Stepper, Sidebar, Header, Logo (заглушка) |
+| Обратная связь | Alert, Toast (useToast), Progress, Spinner, Modal, Drawer, Popover |
+| Контент | Card, Accordion |
+
+Размеры контролов: `s` = 32 px, `m` = 40 px (сервисы), `l` = 44 px (сайт).
+
+## Правила
+
+- Доступность: WCAG 2.2 AA. Storybook проверяет каждую историю аддоном a11y.
+- Зелёный цвет — только «успех».
+- `IconButton` требует `aria-label`.
+- Анимации отключаются при `prefers-reduced-motion`.
+- Анимированные иконки: [lucide-animated](https://lucide-animated.com) (MIT), только для акцентов.
+
+## Как менять
+
+**Поменять цвет, радиус, шрифт.** Правьте `tokens/tokens.json` (или выгрузите из Figma), затем `npm run tokens`. Компоненты подхватят изменения сами.
+
+**Тёмная тема.** Переопределите `--knap-semantic-*` в `[data-theme="dark"]` в `theme.css`.
+
+**Новый компонент.** Положите файл в `src/components/ui/`, используйте Base UI для поведения и классы темы для вида. Добавьте экспорт в `index.ts` и историю в `src/stories/`.
+
+## Команды
+
+| Команда | Что делает |
+|---|---|
+| `npm run tokens` | Собирает токены в CSS и TS |
+| `npm run storybook` | Запускает Storybook на :6006 |
+| `npm run build` | Собирает пакет в `dist/` |
+| `npm run typecheck` | Проверка типов |
+
+## Публикация
+
+Пакет приватный. Варианты:
+1. **GitHub Packages** (бесплатно для приватных репозиториев в пределах лимитов). Имя пакета должно совпадать с владельцем репозитория: для организации `knap` это `@knap/ui`.
+2. **Свой npm-реестр** (Verdaccio, Nexus) во внутренней сети.
+
+## Дальше
+
+- Figma Code Connect: связать компоненты Figma с этим кодом.
+- Заменить `Logo` на настоящий SVG.

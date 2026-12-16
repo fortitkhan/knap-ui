@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "./theme.css";
+@source "../components";
+@source "../stories";
+@source inline("text-{display,h1,h2,h3,body-l,body-m,caption} rounded-{xs,sm,md,lg,xl,full} shadow-{sm,md,lg}");

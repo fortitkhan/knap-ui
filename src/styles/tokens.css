@@ -1,0 +1,124 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --knap-primitive-color-violet-50: #f4f1ff;
+  --knap-primitive-color-violet-100: #e9e4ff;
+  --knap-primitive-color-violet-200: #d2c9ff;
+  --knap-primitive-color-violet-300: #b3a3ff;
+  --knap-primitive-color-violet-400: #9580ff;
+  --knap-primitive-color-violet-500: #7b61ff; /** Фирменный фиолетовый */
+  --knap-primitive-color-violet-600: #7257ff; /** Фон кнопки, 4.64:1 с белым */
+  --knap-primitive-color-violet-700: #6142ff; /** Hover, 5.63:1 */
+  --knap-primitive-color-violet-800: #5533ff; /** Pressed, 6.36:1 */
+  --knap-primitive-color-violet-900: #3f22c9;
+  --knap-primitive-color-green-50: #e4f5e9;
+  --knap-primitive-color-green-500: #34b260;
+  --knap-primitive-color-green-700: #1e7a3e;
+  --knap-primitive-color-red-50: #fdecec;
+  --knap-primitive-color-red-500: #e5484d;
+  --knap-primitive-color-red-700: #b42318;
+  --knap-primitive-color-red-800: #912018;
+  --knap-primitive-color-amber-50: #fff6dc;
+  --knap-primitive-color-amber-500: #f5b400;
+  --knap-primitive-color-amber-700: #7a5c00;
+  --knap-primitive-color-blue-50: #e8f3fc;
+  --knap-primitive-color-blue-500: #0099ff;
+  --knap-primitive-color-blue-700: #1f6fb2;
+  --knap-primitive-color-neutral-0: #ffffff;
+  --knap-primitive-color-neutral-25: #f6f6f4; /** Тёплый фон секций */
+  --knap-primitive-color-neutral-50: #f2f2f0;
+  --knap-primitive-color-neutral-75: #eae9e4; /** Knap (бежевый) */
+  --knap-primitive-color-neutral-100: #eeeef2;
+  --knap-primitive-color-neutral-200: #e5e5e5;
+  --knap-primitive-color-neutral-300: #cccccc;
+  --knap-primitive-color-neutral-400: #969696; /** Только disabled (2.96:1) */
+  --knap-primitive-color-neutral-450: #8c8c8c; /** Граница полей, 3.36:1 */
+  --knap-primitive-color-neutral-500: #767676; /** Минимальный серый для текста, 4.54:1 */
+  --knap-primitive-color-neutral-600: #6b6b6b;
+  --knap-primitive-color-neutral-800: #2d2d2d;
+  --knap-primitive-color-neutral-900: #1e1e1e;
+  --knap-semantic-color-bg-overlay: rgba(30, 30, 30, 0.48);
+  --knap-semantic-color-action-secondary: rgba(30, 30, 30, 0.06);
+  --knap-semantic-color-action-secondary-hover: rgba(30, 30, 30, 0.1);
+  --knap-semantic-color-border-default: rgba(136, 136, 136, 0.18);
+  --knap-radius-xs: 4px;
+  --knap-radius-sm: 8px;
+  --knap-radius-md: 12px;
+  --knap-radius-lg: 20px; /** Кнопки и поля */
+  --knap-radius-xl: 28px; /** Карточки */
+  --knap-radius-full: 9999px;
+  --knap-space-0: 0px;
+  --knap-space-1: 4px;
+  --knap-space-2: 8px;
+  --knap-space-3: 12px;
+  --knap-space-4: 16px;
+  --knap-space-5: 20px;
+  --knap-space-6: 24px;
+  --knap-space-8: 32px;
+  --knap-space-10: 40px;
+  --knap-space-12: 48px;
+  --knap-space-16: 64px;
+  --knap-space-20: 80px;
+  --knap-size-control-s: 32px;
+  --knap-size-control-m: 40px;
+  --knap-size-control-l: 44px;
+  --knap-font-family-base: 'TT Norms Pro', system-ui, sans-serif;
+  --knap-font-weight-regular: 400;
+  --knap-font-weight-medium: 500;
+  --knap-font-weight-semibold: 600;
+  --knap-typography-display: 500 44px/48px sans-serif; /** На сайте H1 60px, мобайл 40px */
+  --knap-typography-h1: 500 32px/40px sans-serif;
+  --knap-typography-h2: 500 24px/30px sans-serif;
+  --knap-typography-h3: 500 20px/26px sans-serif;
+  --knap-typography-body-l: 400 16px/24px sans-serif;
+  --knap-typography-body-m: 400 14px/20px sans-serif;
+  --knap-typography-label-l: 500 16px/20px sans-serif;
+  --knap-typography-label-m: 500 14px/20px sans-serif;
+  --knap-typography-caption: 400 12px/16px sans-serif;
+  --knap-typography-label-s: 500 12px/16px sans-serif;
+  --knap-shadow-sm: 0 1px 2px rgba(0,0,0,0.05), 0 6px 16px rgba(30,30,30,0.06);
+  --knap-shadow-md: 0 1px 2px rgba(30,27,46,0.06), 0 8px 18px rgba(30,27,46,0.10);
+  --knap-shadow-focus: 0 0 0 3px rgba(114,87,255,0.32);
+  --knap-shadow-lg: 0 4px 8px rgba(30,27,46,0.08), 0 24px 48px rgba(30,27,46,0.16);
+  --knap-motion-duration-fast: 0.12s;
+  --knap-motion-duration-base: 0.2s;
+  --knap-motion-duration-slow: 0.32s;
+  --knap-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --knap-semantic-color-text-primary: var(--knap-primitive-color-neutral-900);
+  --knap-semantic-color-text-secondary: var(--knap-primitive-color-neutral-600);
+  --knap-semantic-color-text-tertiary: var(--knap-primitive-color-neutral-500);
+  --knap-semantic-color-text-disabled: var(--knap-primitive-color-neutral-400);
+  --knap-semantic-color-text-inverse: var(--knap-primitive-color-neutral-0);
+  --knap-semantic-color-text-brand: var(--knap-primitive-color-violet-600);
+  --knap-semantic-color-text-success: var(--knap-primitive-color-green-700);
+  --knap-semantic-color-text-danger: var(--knap-primitive-color-red-700);
+  --knap-semantic-color-text-warning: var(--knap-primitive-color-amber-700);
+  --knap-semantic-color-text-info: var(--knap-primitive-color-blue-700);
+  --knap-semantic-color-bg-page: var(--knap-primitive-color-neutral-0);
+  --knap-semantic-color-bg-subtle: var(--knap-primitive-color-neutral-25);
+  --knap-semantic-color-bg-muted: var(--knap-primitive-color-neutral-100);
+  --knap-semantic-color-bg-brand: var(--knap-primitive-color-violet-500);
+  --knap-semantic-color-bg-brand-subtle: var(--knap-primitive-color-violet-50);
+  --knap-semantic-color-bg-success: var(--knap-primitive-color-green-50);
+  --knap-semantic-color-bg-danger: var(--knap-primitive-color-red-50);
+  --knap-semantic-color-bg-warning: var(--knap-primitive-color-amber-50);
+  --knap-semantic-color-bg-info: var(--knap-primitive-color-blue-50);
+  --knap-semantic-color-bg-disabled: var(--knap-primitive-color-neutral-100);
+  --knap-semantic-color-action-primary: var(--knap-primitive-color-violet-600);
+  --knap-semantic-color-action-primary-hover: var(--knap-primitive-color-violet-700);
+  --knap-semantic-color-action-primary-pressed: var(--knap-primitive-color-violet-800);
+  --knap-semantic-color-action-danger: var(--knap-primitive-color-red-700);
+  --knap-semantic-color-action-danger-hover: var(--knap-primitive-color-red-800);
+  --knap-semantic-color-action-success: var(--knap-primitive-color-green-500);
+  --knap-semantic-color-border-strong: var(--knap-primitive-color-neutral-300);
+  --knap-semantic-color-border-brand: var(--knap-primitive-color-violet-200);
+  --knap-semantic-color-border-focus: var(--knap-primitive-color-violet-600);
+  --knap-semantic-color-border-danger: var(--knap-primitive-color-red-500);
+  --knap-semantic-color-border-input: var(--knap-primitive-color-neutral-450);
+  --knap-semantic-color-icon-primary: var(--knap-primitive-color-neutral-900);
+  --knap-semantic-color-icon-secondary: var(--knap-primitive-color-neutral-600);
+  --knap-semantic-color-icon-brand: var(--knap-primitive-color-violet-600);
+  --knap-semantic-color-icon-inverse: var(--knap-primitive-color-neutral-0);
+}

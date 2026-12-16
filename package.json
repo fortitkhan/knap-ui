@@ -1,0 +1,72 @@
+{
+  "name": "@knap/ui",
+  "private": false,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "dev": "vite",
+    "build": "npm run tokens && vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && mkdir -p dist/styles && cp src/styles/tokens.css src/styles/theme.css dist/styles/ && cp src/tokens/tokens.d.ts dist/tokens/",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "lint": "oxlint",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "npm run tokens && storybook build"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-table": "^8.21.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.93.0",
+    "react-day-picker": "^10.0.3",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.6",
+    "@storybook/addon-docs": "^11.0.6",
+    "@storybook/react-vite": "^11.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.97.0",
+    "react-docgen": "^8.0.2",
+    "storybook": "^11.0.6",
+    "style-dictionary": "^5.8.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "description": "Дизайн-система КНАП: токены, тема и React-компоненты на shadcn/ui + Base UI",
+  "license": "UNLICENSED",
+  "files": [
+    "dist",
+    "tokens"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./theme.css": "./dist/styles/theme.css",
+    "./tokens.css": "./dist/styles/tokens.css",
+    "./tokens.json": "./tokens/tokens.json"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  }
+}

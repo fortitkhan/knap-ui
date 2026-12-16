@@ -1,0 +1,157 @@
+/*
+ * Тема КНАП для Tailwind v4 и shadcn/ui.
+ * Значения берутся только из tokens.css (генерируется из tokens/tokens.json).
+ * Тёмная тема: переопределите семантические --knap-semantic-* в [data-theme="dark"].
+ */
+@import "./tokens.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Стандартные имена shadcn/ui → токены КНАП. Блоки shadcn работают без правок. */
+:root {
+  --background: var(--knap-semantic-color-bg-page);
+  --foreground: var(--knap-semantic-color-text-primary);
+  --card: var(--knap-semantic-color-bg-page);
+  --card-foreground: var(--knap-semantic-color-text-primary);
+  --popover: var(--knap-semantic-color-bg-page);
+  --popover-foreground: var(--knap-semantic-color-text-primary);
+  --primary: var(--knap-semantic-color-action-primary);
+  --primary-foreground: var(--knap-semantic-color-text-inverse);
+  --secondary: var(--knap-semantic-color-action-secondary);
+  --secondary-foreground: var(--knap-semantic-color-text-primary);
+  --muted: var(--knap-semantic-color-bg-muted);
+  --muted-foreground: var(--knap-semantic-color-text-secondary);
+  --accent: var(--knap-semantic-color-bg-brand-subtle);
+  --accent-foreground: var(--knap-semantic-color-text-primary);
+  --destructive: var(--knap-semantic-color-action-danger);
+  --border: var(--knap-semantic-color-border-default);
+  --input: var(--knap-semantic-color-border-input);
+  --ring: var(--knap-semantic-color-border-focus);
+  --radius: var(--knap-radius-md);
+}
+
+@theme inline {
+  --font-sans: var(--knap-font-family-base);
+
+  /* shadcn */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* КНАП: текст */
+  --color-fg: var(--knap-semantic-color-text-primary);
+  --color-fg-secondary: var(--knap-semantic-color-text-secondary);
+  --color-fg-tertiary: var(--knap-semantic-color-text-tertiary);
+  --color-fg-disabled: var(--knap-semantic-color-text-disabled);
+  --color-fg-inverse: var(--knap-semantic-color-text-inverse);
+  --color-fg-brand: var(--knap-semantic-color-text-brand);
+  --color-fg-success: var(--knap-semantic-color-text-success);
+  --color-fg-danger: var(--knap-semantic-color-text-danger);
+  --color-fg-warning: var(--knap-semantic-color-text-warning);
+  --color-fg-info: var(--knap-semantic-color-text-info);
+
+  /* КНАП: фоны */
+  --color-page: var(--knap-semantic-color-bg-page);
+  --color-subtle: var(--knap-semantic-color-bg-subtle);
+  --color-brand: var(--knap-semantic-color-bg-brand);
+  --color-brand-subtle: var(--knap-semantic-color-bg-brand-subtle);
+  --color-success-subtle: var(--knap-semantic-color-bg-success);
+  --color-danger-subtle: var(--knap-semantic-color-bg-danger);
+  --color-warning-subtle: var(--knap-semantic-color-bg-warning);
+  --color-info-subtle: var(--knap-semantic-color-bg-info);
+  --color-overlay: var(--knap-semantic-color-bg-overlay);
+  --color-disabled: var(--knap-semantic-color-bg-disabled);
+
+  /* КНАП: действия */
+  --color-action: var(--knap-semantic-color-action-primary);
+  --color-action-hover: var(--knap-semantic-color-action-primary-hover);
+  --color-action-pressed: var(--knap-semantic-color-action-primary-pressed);
+  --color-action-secondary: var(--knap-semantic-color-action-secondary);
+  --color-action-secondary-hover: var(--knap-semantic-color-action-secondary-hover);
+  --color-action-danger: var(--knap-semantic-color-action-danger);
+  --color-action-danger-hover: var(--knap-semantic-color-action-danger-hover);
+  --color-action-success: var(--knap-semantic-color-action-success);
+
+  /* КНАП: границы и иконки */
+  --color-line: var(--knap-semantic-color-border-default);
+  --color-line-strong: var(--knap-semantic-color-border-strong);
+  --color-line-brand: var(--knap-semantic-color-border-brand);
+  --color-line-focus: var(--knap-semantic-color-border-focus);
+  --color-line-danger: var(--knap-semantic-color-border-danger);
+  --color-line-input: var(--knap-semantic-color-border-input);
+  --color-icon: var(--knap-semantic-color-icon-primary);
+  --color-icon-secondary: var(--knap-semantic-color-icon-secondary);
+  --color-icon-brand: var(--knap-semantic-color-icon-brand);
+
+  /* Радиусы 4/8/12/20/28/full */
+  --radius-xs: var(--knap-radius-xs);
+  --radius-sm: var(--knap-radius-sm);
+  --radius-md: var(--knap-radius-md);
+  --radius-lg: var(--knap-radius-lg);
+  --radius-xl: var(--knap-radius-xl);
+
+  /* Высоты контролов */
+  --spacing-control-s: var(--knap-size-control-s);
+  --spacing-control-m: var(--knap-size-control-m);
+  --spacing-control-l: var(--knap-size-control-l);
+
+  /* Тени */
+  --shadow-sm: var(--knap-shadow-sm);
+  --shadow-md: var(--knap-shadow-md);
+  --shadow-lg: var(--knap-shadow-lg);
+  --shadow-focus: var(--knap-shadow-focus);
+
+  /* Движение */
+  --ease-standard: var(--knap-motion-easing-standard);
+  --default-transition-duration: var(--knap-motion-duration-fast);
+  --default-transition-timing-function: var(--knap-motion-easing-standard);
+
+  /* Типографика 12/14/16/20/24/32/44 */
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-body-m: 14px;
+  --text-body-m--line-height: 20px;
+  --text-body-l: 16px;
+  --text-body-l--line-height: 24px;
+  --text-h3: 20px;
+  --text-h3--line-height: 26px;
+  --text-h2: 24px;
+  --text-h2--line-height: 30px;
+  --text-h1: 32px;
+  --text-h1--line-height: 40px;
+  --text-display: 44px;
+  --text-display--line-height: 48px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+  html {
+    font-family: var(--knap-font-family-base);
+    color: var(--color-fg);
+    background: var(--color-page);
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
