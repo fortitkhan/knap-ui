@@ -168,6 +168,23 @@ export const TypographyLabelS: {
   lineHeight: string;
   fontWeight: number;
 };
+export const TypographyLabelXs: {
+  fontSize: string;
+  lineHeight: string;
+  fontWeight: number;
+};
+export const TypographyNumberM: {
+  fontSize: string;
+  lineHeight: string;
+  fontWeight: number;
+  fontFeatures: string;
+};
+export const TypographyNumberL: {
+  fontSize: string;
+  lineHeight: string;
+  fontWeight: number;
+  fontFeatures: string;
+};
 export const ShadowSm: string;
 export const ShadowMd: string;
 export const ShadowFocus: string;
@@ -176,7 +193,7 @@ export const MotionDurationFast: string;
 export const MotionDurationBase: string;
 export const MotionDurationSlow: string;
 export const MotionEasingStandard: [number, number, number, number];
-/** Сквирклы. В Figma: corner smoothing 60%. В CSS: corner-shape, где поддерживается; иначе обычное скругление */
+/** Сквирклы. В Figma: corner smoothing 100%. В CSS: corner-shape: squircle, где поддерживается; иначе обычное скругление */
 export const CornerShape: string;
-/** Corner smoothing в Figma (60%, как в iOS) */
+/** Corner smoothing в Figma (100%) */
 export const CornerSmoothing: number;

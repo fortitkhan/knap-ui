@@ -116,13 +116,13 @@ export const TypographyH1 = {
 };
 export const TypographyH2 = {
   fontSize: "24px",
-  lineHeight: "30px",
+  lineHeight: "32px",
   fontWeight: 500,
   letterSpacing: "-0.02em",
 };
 export const TypographyH3 = {
   fontSize: "20px",
-  lineHeight: "26px",
+  lineHeight: "28px",
   fontWeight: 500,
   letterSpacing: "-0.01em",
 };
@@ -156,6 +156,23 @@ export const TypographyLabelS = {
   lineHeight: "16px",
   fontWeight: 500,
 };
+export const TypographyLabelXs = {
+  fontSize: "12px",
+  lineHeight: "16px",
+  fontWeight: 500,
+};
+export const TypographyNumberM = {
+  fontSize: "14px",
+  lineHeight: "20px",
+  fontWeight: 500,
+  fontFeatures: "tnum",
+};
+export const TypographyNumberL = {
+  fontSize: "20px",
+  lineHeight: "28px",
+  fontWeight: 500,
+  fontFeatures: "tnum",
+};
 export const ShadowSm =
   "0 1px 2px rgba(0,0,0,0.05), 0 6px 16px rgba(30,30,30,0.06)";
 export const ShadowMd =
@@ -167,5 +184,5 @@ export const MotionDurationFast = "120ms";
 export const MotionDurationBase = "200ms";
 export const MotionDurationSlow = "320ms";
 export const MotionEasingStandard = [0.2, 0, 0, 1];
-export const CornerShape = "superellipse(1.5)"; // Сквирклы. В Figma: corner smoothing 60%. В CSS: corner-shape, где поддерживается; иначе обычное скругление
-export const CornerSmoothing = 0.6; // Corner smoothing в Figma (60%, как в iOS)
+export const CornerShape = "squircle"; // Сквирклы. В Figma: corner smoothing 100%. В CSS: corner-shape: squircle, где поддерживается; иначе обычное скругление
+export const CornerSmoothing = 1; // Corner smoothing в Figma (100%)
