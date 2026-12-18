@@ -4,7 +4,7 @@
 
 - Figma-библиотека: «КНАП — Дизайн-система» (команда «Кнопка»)
 - Единый источник правды: `tokens/tokens.json` (формат W3C DTCG)
-- Витрина компонентов: Storybook (`npm run storybook`)
+- Витрина компонентов: Storybook — https://fortitkhan.github.io/knap-ui/ (обновляется после каждого слияния в `main`), локально `npm run storybook`
 
 ## Как это устроено
 
