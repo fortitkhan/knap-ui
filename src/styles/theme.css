@@ -28,6 +28,13 @@
   --input: var(--knap-semantic-color-border-input);
   --ring: var(--knap-semantic-color-border-focus);
   --radius: var(--knap-radius-md);
+
+  /* Цвета графиков (shadcn chart-1…5) */
+  --chart-1: var(--knap-primitive-color-violet-500);
+  --chart-2: var(--knap-primitive-color-violet-300);
+  --chart-3: var(--knap-primitive-color-green-500);
+  --chart-4: var(--knap-primitive-color-amber-500);
+  --chart-5: var(--knap-primitive-color-blue-500);
 }
 
 @theme inline static {
@@ -52,6 +59,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
 
   /* КНАП: текст */
   --color-fg: var(--knap-semantic-color-text-primary);
