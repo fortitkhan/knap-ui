@@ -19,6 +19,16 @@ export const Вкладки: S = {
   ),
 }
 
+export const Вкладки_сегменты: S = {
+  render: () => (
+    <Tabs defaultValue="work">
+      <TabsList variant="segmented">
+        <Tab value="work">В работе</Tab><Tab value="done">Готово</Tab><Tab value="questions">Вопросы</Tab>
+      </TabsList>
+    </Tabs>
+  ),
+}
+
 export const Крошки_шаги_ссылки: S = {
   render: () => (
     <div className="flex flex-col gap-8">

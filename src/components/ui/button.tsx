@@ -4,8 +4,8 @@ import { cn, focusRing } from "../../lib/utils"
 
 export const buttonVariants = cva(
   [
-    "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium select-none cursor-pointer",
-    "transition-colors [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium select-none cursor-pointer",
+    "transition-[color,background-color,scale] duration-fast ease-out active:scale-[0.97] disabled:active:scale-100 [&_svg]:pointer-events-none [&_svg]:shrink-0",
     "disabled:cursor-not-allowed disabled:bg-disabled disabled:text-fg-disabled",
     focusRing,
   ],
@@ -14,13 +14,13 @@ export const buttonVariants = cva(
       variant: {
         primary: "bg-action text-fg-inverse hover:bg-action-hover active:bg-action-pressed",
         secondary: "bg-action-secondary text-fg hover:bg-action-secondary-hover",
-        ghost: "bg-transparent text-fg hover:bg-action-secondary disabled:bg-transparent",
+        ghost: "bg-transparent text-fg-brand hover:bg-hover disabled:bg-transparent",
         danger: "bg-action-danger text-fg-inverse hover:bg-action-danger-hover",
       },
       size: {
-        s: "h-control-s px-3 text-body-m [&_svg]:size-4",
+        s: "h-control-s gap-1 px-3 text-body-m [&_svg]:size-4",
         m: "h-control-m px-4 text-body-m [&_svg]:size-4",
-        l: "h-control-l px-5 text-body-l [&_svg]:size-5",
+        l: "h-control-l px-6 text-body-l [&_svg]:size-5",
       },
     },
     defaultVariants: { variant: "primary", size: "m" },
@@ -61,7 +61,7 @@ export function Button({
   )
 }
 
-const iconSizes = { s: "w-control-s px-0", m: "w-control-m px-0", l: "w-control-l px-0" } as const
+const iconSizes = { s: "w-control-s rounded-full px-0", m: "w-control-m rounded-full px-0", l: "w-control-l rounded-full px-0" } as const
 
 export interface IconButtonProps
   extends Omit<ButtonProps, "leadingIcon" | "trailingIcon" | "aria-label"> {
@@ -69,7 +69,7 @@ export interface IconButtonProps
   "aria-label": string
 }
 
-/** Квадратная кнопка с одной иконкой. aria-label обязателен. */
+/** Круглая кнопка с одной иконкой (32/40/44). aria-label обязателен. */
 export function IconButton({ className, size = "m", ...props }: IconButtonProps) {
   return <Button size={size} className={cn(iconSizes[size ?? "m"], className)} {...props} />
 }

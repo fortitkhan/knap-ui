@@ -7,14 +7,14 @@ export const badgeVariants = cva(
   {
     variants: {
       tone: {
-        neutral: "bg-muted text-fg-secondary",
+        neutral: "bg-track text-fg",
         brand: "bg-brand-subtle text-fg-brand",
         success: "bg-success-subtle text-fg-success",
         danger: "bg-danger-subtle text-fg-danger",
         warning: "bg-warning-subtle text-fg-warning",
         info: "bg-info-subtle text-fg-info",
       },
-      size: { s: "h-5 px-2 text-caption", m: "h-6 px-2.5 text-caption" },
+      size: { s: "h-5 px-2 text-caption", m: "h-6 px-2 text-body-m" },
     },
     defaultVariants: { tone: "neutral", size: "m" },
   },

@@ -6,14 +6,17 @@ export interface TagProps extends React.ComponentProps<"span"> {
   /** Если задан, показывается кнопка удаления. */
   onRemove?: () => void
   removeLabel?: string
+  /** Выбранный фильтр: фиолетовая рамка и фон. */
+  selected?: boolean
 }
 
 /** Метка-фильтр с возможностью удаления. */
-export function Tag({ className, children, onRemove, removeLabel = "Удалить", ...props }: TagProps) {
+export function Tag({ className, children, onRemove, removeLabel = "Удалить", selected, ...props }: TagProps) {
   return (
     <span
       data-slot="tag"
-      className={cn("inline-flex h-7 items-center gap-1 rounded-sm border border-line bg-subtle pl-2.5 text-body-m text-fg", onRemove ? "pr-1" : "pr-2.5", className)}
+      data-selected={selected || undefined}
+      className={cn("inline-flex h-8 items-center gap-1 rounded-full border border-line bg-page pl-3 text-body-m font-medium text-fg data-selected:border-line-brand data-selected:bg-brand-subtle data-selected:text-fg-brand", onRemove ? "pr-2" : "pr-3", className)}
       {...props}
     >
       {children}
@@ -22,7 +25,7 @@ export function Tag({ className, children, onRemove, removeLabel = "Удалит
           type="button"
           onClick={onRemove}
           aria-label={`${removeLabel}: ${typeof children === "string" ? children : ""}`.trim()}
-          className={cn("flex size-5 items-center justify-center rounded-xs text-icon-secondary cursor-pointer hover:bg-action-secondary", focusRing)}
+          className={cn("flex size-5 items-center justify-center rounded-full text-icon-secondary cursor-pointer hover:bg-hover", focusRing)}
         >
           <X className="size-3.5" />
         </button>

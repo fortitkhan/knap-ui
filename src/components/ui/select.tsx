@@ -3,7 +3,7 @@ import { Select as BaseSelect } from "@base-ui/react/select"
 import { Check, ChevronDown } from "lucide-react"
 import { cn } from "../../lib/utils"
 import { inputVariants } from "./input"
-import { popupSurface, listItem } from "./popup"
+import { popupSurface, popupInner, listItem } from "./popup"
 
 export type SelectOption = { value: string; label: React.ReactNode; disabled?: boolean }
 
@@ -42,8 +42,8 @@ export function Select<V extends string>({
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
         <BaseSelect.Positioner sideOffset={4} alignItemWithTrigger={false} className="z-50">
-          <BaseSelect.Popup className={cn(popupSurface, "min-w-[var(--anchor-width)] p-1")}>
-            <BaseSelect.List className="max-h-[min(20rem,var(--available-height))] overflow-y-auto">
+          <BaseSelect.Popup className={cn(popupSurface, "min-w-[var(--anchor-width)]")}>
+            <BaseSelect.List className={cn(popupInner, "max-h-[min(20rem,var(--available-height))] overflow-y-auto")}>
               {options.map((o) => (
                 <BaseSelect.Item key={o.value} value={o.value} disabled={o.disabled} className={cn(listItem, "pr-8")}>
                   <BaseSelect.ItemText>{o.label}</BaseSelect.ItemText>

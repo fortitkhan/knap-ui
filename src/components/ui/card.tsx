@@ -2,12 +2,12 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../../lib/utils"
 
-const cardVariants = cva("flex flex-col gap-4 rounded-xl p-6", {
+const cardVariants = cva("flex flex-col gap-3 rounded-lg p-6", {
   variants: {
     variant: {
-      outlined: "border border-line bg-page",
-      elevated: "bg-page shadow-md",
-      subtle: "bg-subtle",
+      outlined: "bg-surface shadow-sm",
+      elevated: "bg-surface shadow-md",
+      subtle: "bg-tray",
     },
   },
   defaultVariants: { variant: "outlined" },

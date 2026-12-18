@@ -15,23 +15,25 @@ export function ModalContent({
   size = "m",
   ...props
 }: React.ComponentProps<typeof BaseDialog.Popup> & { size?: "s" | "m" | "l" }) {
-  const width = { s: "max-w-[400px]", m: "max-w-[560px]", l: "max-w-[800px]" }[size]
+  const width = { s: "max-w-[400px]", m: "max-w-[560px]", l: "max-w-[720px]" }[size]
   return (
     <BaseDialog.Portal>
-      <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-overlay transition-opacity duration-200 data-starting-style:opacity-0 data-ending-style:opacity-0" />
+      <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-overlay transition-opacity duration-base data-starting-style:opacity-0 data-ending-style:opacity-0" />
       <BaseDialog.Popup
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-48px)] w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-auto rounded-xl bg-page p-6 shadow-lg outline-none",
-          "transition-[transform,opacity] duration-200 ease-standard data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
+          "fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-48px)] w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-lg bg-tray p-1 shadow-lg outline-none",
+          "transition-[transform,opacity] duration-base ease-out data-ending-style:duration-fast data-starting-style:scale-[0.97] data-starting-style:opacity-0 data-ending-style:scale-[0.97] data-ending-style:opacity-0",
           width,
           className,
         )}
         {...props}
       >
-        {children}
-        <BaseDialog.Close render={<IconButton variant="ghost" size="s" aria-label="Закрыть" className="absolute right-4 top-4" />}>
-          <X />
-        </BaseDialog.Close>
+        <div className="relative flex min-h-0 flex-col gap-4 overflow-auto rounded-md bg-surface p-6 shadow-sm">
+          {children}
+          <BaseDialog.Close render={<IconButton variant="ghost" size="s" aria-label="Закрыть" className="absolute right-4 top-4 text-icon-secondary" />}>
+            <X />
+          </BaseDialog.Close>
+        </div>
       </BaseDialog.Popup>
     </BaseDialog.Portal>
   )

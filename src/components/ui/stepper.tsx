@@ -4,11 +4,11 @@ import { cn } from "../../lib/utils"
 /** Шаги процесса (оформление заявки). current — индекс текущего шага с 0. */
 export function Stepper({ steps, current, className }: { steps: string[]; current: number; className?: string }) {
   return (
-    <ol className={cn("flex w-full items-center gap-2", className)}>
+    <ol className={cn("flex w-full items-center gap-3", className)}>
       {steps.map((label, i) => {
         const state = i < current ? "done" : i === current ? "current" : "todo"
         return (
-          <li key={label} aria-current={state === "current" ? "step" : undefined} className="flex flex-1 items-center gap-2 last:flex-none">
+          <li key={label} aria-current={state === "current" ? "step" : undefined} className="flex flex-1 items-center gap-3 last:flex-none">
             <span
               className={cn(
                 "flex size-7 shrink-0 items-center justify-center rounded-full text-caption font-medium",

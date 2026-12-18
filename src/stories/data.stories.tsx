@@ -71,7 +71,7 @@ export const Метки: S = {
         <Badge tone="warning">На проверке</Badge><Badge tone="danger">Отклонён</Badge><Badge tone="info">Информация</Badge>
       </div>
       <div className="flex flex-wrap gap-2">
-        <Tag onRemove={() => {}}>Москва</Tag><Tag onRemove={() => {}}>Физлица</Tag><Tag>Без удаления</Tag>
+        <Tag onRemove={() => {}}>Москва</Tag><Tag onRemove={() => {}}>Физлица</Tag><Tag>Без удаления</Tag><Tag selected>Выбран</Tag>
       </div>
       <div className="flex items-center gap-2">
         <Avatar name="Анна Петрова" size="s" /><Avatar name="Анна Петрова" /><Avatar name="Анна Петрова" size="l" />

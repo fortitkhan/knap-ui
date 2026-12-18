@@ -9,7 +9,7 @@ export function Textarea({ className, ...props }: React.ComponentProps<"textarea
     <Field.Control
       render={<textarea />}
       data-slot="textarea"
-      className={cn(controlBase, "min-h-24 px-3 py-2.5 text-body-m resize-y", className)}
+      className={cn(controlBase, "min-h-24 px-3 py-2 text-body-l resize-y", className)}
       {...(props as object)}
     />
   )

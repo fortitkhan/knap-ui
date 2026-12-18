@@ -33,7 +33,7 @@ export function DatePicker({ value, onChange, placeholder = "дд.мм.гггг"
       </BasePopover.Trigger>
       <BasePopover.Portal>
         <BasePopover.Positioner sideOffset={4} align="start" className="z-50">
-          <BasePopover.Popup className={popupSurface}>
+          <BasePopover.Popup className={cn(popupSurface, "border border-line bg-page p-0 shadow-md")}>
             <Calendar mode="single" selected={value} onSelect={(d) => { onChange?.(d); setOpen(false) }} autoFocus />
           </BasePopover.Popup>
         </BasePopover.Positioner>

@@ -39,15 +39,19 @@
   --knap-primitive-color-neutral-600: #6b6b6b;
   --knap-primitive-color-neutral-800: #2d2d2d;
   --knap-primitive-color-neutral-900: #1e1e1e;
+  --knap-primitive-color-cool-50: #f5f5f7;
+  --knap-primitive-color-cool-100: #ebebef;
+  --knap-primitive-color-cool-200: #e0e0e6;
+  --knap-primitive-color-cool-300: #c9c9d0;
   --knap-semantic-color-bg-overlay: rgba(30, 30, 30, 0.48);
+  --knap-semantic-color-bg-hover: rgba(30, 30, 30, 0.04); /** Ховер строк и пунктов */
   --knap-semantic-color-action-secondary: rgba(30, 30, 30, 0.06);
   --knap-semantic-color-action-secondary-hover: rgba(30, 30, 30, 0.1);
   --knap-semantic-color-border-default: rgba(136, 136, 136, 0.18);
-  --knap-radius-xs: 4px;
-  --knap-radius-sm: 8px;
-  --knap-radius-md: 12px;
-  --knap-radius-lg: 20px; /** Кнопки и поля */
-  --knap-radius-xl: 28px; /** Карточки */
+  --knap-semantic-color-border-ring: rgba(0, 0, 0, 0.06); /** Кольцо вместо рамки у карточек */
+  --knap-radius-sm: 4px; /** Вложенные поверхности, пункты меню, чекбокс */
+  --knap-radius-md: 8px; /** Кнопки, поля, меню, таблица, алерты */
+  --knap-radius-lg: 12px; /** Карточки, модалки, дровер */
   --knap-radius-full: 9999px;
   --knap-space-0: 0px;
   --knap-space-1: 4px;
@@ -81,14 +85,19 @@
   --knap-typography-label-xs: 500 12px/16px sans-serif;
   --knap-typography-number-m: 500 14px/20px sans-serif;
   --knap-typography-number-l: 500 20px/28px sans-serif;
-  --knap-shadow-sm: 0 1px 2px rgba(0,0,0,0.05), 0 6px 16px rgba(30,30,30,0.06);
-  --knap-shadow-md: 0 1px 2px rgba(30,27,46,0.06), 0 8px 18px rgba(30,27,46,0.10);
+  --knap-shadow-sm: 0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+  --knap-shadow-md: 0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03), 0 4px 12px rgba(0,0,0,0.04);
+  --knap-shadow-lg: 0 0 0 1px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.03), 0 12px 32px rgba(0,0,0,0.08);
   --knap-shadow-focus: 0 0 0 3px rgba(114,87,255,0.32);
-  --knap-shadow-lg: 0 4px 8px rgba(30,27,46,0.08), 0 24px 48px rgba(30,27,46,0.16);
-  --knap-motion-duration-fast: 0.12s;
-  --knap-motion-duration-base: 0.2s;
-  --knap-motion-duration-slow: 0.32s;
+  --knap-shadow-focus-offset: 0 0 0 2px #FFFFFF, 0 0 0 4px #7257FF;
+  --knap-shadow-focus-offset-danger: 0 0 0 2px #FFFFFF, 0 0 0 4px #B42318;
+  --knap-motion-duration-instant: 0.1s;
+  --knap-motion-duration-fast: 0.16s;
+  --knap-motion-duration-base: 0.24s;
+  --knap-motion-duration-slow: 0.36s;
   --knap-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --knap-motion-easing-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --knap-motion-easing-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --knap-corner-shape: squircle; /** Сквирклы. В Figma: corner smoothing 100%. В CSS: corner-shape: squircle, где поддерживается; иначе обычное скругление */
   --knap-corner-smoothing: 1; /** Corner smoothing в Figma (100%) */
   --knap-semantic-color-text-primary: var(--knap-primitive-color-neutral-900);
@@ -111,6 +120,10 @@
   --knap-semantic-color-bg-warning: var(--knap-primitive-color-amber-50);
   --knap-semantic-color-bg-info: var(--knap-primitive-color-blue-50);
   --knap-semantic-color-bg-disabled: var(--knap-primitive-color-neutral-100);
+  --knap-semantic-color-bg-canvas: var(--knap-primitive-color-cool-50); /** Подложка страницы сервисов */
+  --knap-semantic-color-bg-surface: var(--knap-primitive-color-neutral-0); /** Карточки и поверхности поверх подложки */
+  --knap-semantic-color-bg-tray: var(--knap-primitive-color-cool-50); /** Внешний слой вложенных карточек: меню, поповеры, модалки, загрузка */
+  --knap-semantic-color-bg-track: var(--knap-primitive-color-cool-100); /** Дорожки сегментов и нейтральные бейджи */
   --knap-semantic-color-action-primary: var(--knap-primitive-color-violet-600);
   --knap-semantic-color-action-primary-hover: var(--knap-primitive-color-violet-700);
   --knap-semantic-color-action-primary-pressed: var(--knap-primitive-color-violet-800);
@@ -121,7 +134,9 @@
   --knap-semantic-color-border-brand: var(--knap-primitive-color-violet-200);
   --knap-semantic-color-border-focus: var(--knap-primitive-color-violet-600);
   --knap-semantic-color-border-danger: var(--knap-primitive-color-red-500);
-  --knap-semantic-color-border-input: var(--knap-primitive-color-neutral-450);
+  --knap-semantic-color-border-input: var(--knap-primitive-color-cool-200);
+  --knap-semantic-color-border-input-hover: var(--knap-primitive-color-cool-300);
+  --knap-semantic-color-border-subtle: var(--knap-primitive-color-cool-300); /** Пунктир зоны загрузки */
   --knap-semantic-color-icon-primary: var(--knap-primitive-color-neutral-900);
   --knap-semantic-color-icon-secondary: var(--knap-primitive-color-neutral-600);
   --knap-semantic-color-icon-brand: var(--knap-primitive-color-violet-600);

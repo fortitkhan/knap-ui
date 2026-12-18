@@ -6,7 +6,7 @@ import { cn, focusRing } from "../../lib/utils"
 export function Link({ className, external, children, ...props }: React.ComponentProps<"a"> & { external?: boolean }) {
   return (
     <a
-      className={cn("inline-flex items-center gap-1 rounded-xs text-fg-brand underline decoration-1 underline-offset-4 hover:text-action-hover hover:decoration-2", focusRing, className)}
+      className={cn("inline-flex items-center gap-1 rounded-sm text-fg-brand underline decoration-1 underline-offset-4 hover:text-action-hover", focusRing, className)}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...props}
     >

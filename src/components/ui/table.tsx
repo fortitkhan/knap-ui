@@ -15,20 +15,20 @@ import { Checkbox } from "./checkbox"
 /* Примитивы таблицы */
 export function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
-    <div className="w-full overflow-x-auto rounded-md border border-line">
+    <div className="w-full overflow-x-auto rounded-md border border-line bg-surface">
       <table className={cn("w-full border-collapse text-body-m", className)} {...props} />
     </div>
   )
 }
-export const TableHeader = (p: React.ComponentProps<"thead">) => <thead {...p} className={cn("bg-subtle", p.className)} />
+export const TableHeader = (p: React.ComponentProps<"thead">) => <thead {...p} className={cn("bg-tray", p.className)} />
 export const TableBody = (p: React.ComponentProps<"tbody">) => <tbody {...p} />
 export const TableRow = (p: React.ComponentProps<"tr">) => (
-  <tr {...p} className={cn("border-b border-line last:border-b-0 hover:bg-subtle data-[state=selected]:bg-brand-subtle", p.className)} />
+  <tr {...p} className={cn("border-b border-line last:border-b-0 hover:bg-hover data-[state=selected]:bg-brand-subtle", p.className)} />
 )
 export const TableHead = (p: React.ComponentProps<"th">) => (
-  <th {...p} className={cn("h-10 px-4 text-left text-caption font-medium text-fg-secondary whitespace-nowrap", p.className)} />
+  <th {...p} className={cn("h-10 px-3 text-left text-caption font-medium text-fg-secondary whitespace-nowrap aria-[sort]:text-fg", p.className)} />
 )
-export const TableCell = (p: React.ComponentProps<"td">) => <td {...p} className={cn("h-12 px-4 text-fg", p.className)} />
+export const TableCell = (p: React.ComponentProps<"td">) => <td {...p} className={cn("h-13 px-3 text-fg", p.className)} />
 
 export interface DataTableProps<T> {
   columns: ColumnDef<T, any>[]
@@ -94,7 +94,7 @@ export function DataTable<T>({ columns, data, selectable, onSelectionChange, emp
               return (
                 <TableHead key={h.id} aria-sort={sort === "asc" ? "ascending" : sort === "desc" ? "descending" : undefined} className={h.column.id === "__select" ? "w-12" : undefined}>
                   {canSort ? (
-                    <button type="button" onClick={h.column.getToggleSortingHandler()} className={cn("inline-flex items-center gap-1 rounded-xs cursor-pointer hover:text-fg", focusRing)}>
+                    <button type="button" onClick={h.column.getToggleSortingHandler()} className={cn("inline-flex items-center gap-1 rounded-sm cursor-pointer hover:text-fg", focusRing)}>
                       {flexRender(h.column.columnDef.header, h.getContext())}
                       {sort === "asc" ? <ArrowUp className="size-3.5" /> : sort === "desc" ? <ArrowDown className="size-3.5" /> : <ArrowUpDown className="size-3.5 opacity-50" />}
                     </button>

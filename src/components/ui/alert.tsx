@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { CircleCheck, CircleAlert, TriangleAlert, Info } from "lucide-react"
 import { cn } from "../../lib/utils"
 
-const alertVariants = cva("flex gap-3 rounded-md border p-4 text-body-m", {
+const alertVariants = cva("flex gap-3 rounded-md border py-3 pl-4 pr-2 text-body-m", {
   variants: {
     tone: {
       info: "border-info-subtle bg-info-subtle [&>svg]:text-fg-info",

@@ -5,8 +5,8 @@ import { cn } from "../../lib/utils"
 
 export const controlBase = [
   "w-full rounded-md border border-line-input bg-page text-fg placeholder:text-fg-tertiary",
-  "transition-colors hover:border-line-strong",
-  "outline-none focus-visible:border-line-focus focus-visible:shadow-focus",
+  "transition-[border-color,box-shadow] hover:border-line-input-hover",
+  "outline-none focus-visible:border-line-focus focus-visible:shadow-[inset_0_0_0_0.5px_var(--color-line-focus),var(--knap-shadow-focus)]",
   "aria-invalid:border-line-danger data-invalid:border-line-danger",
   "disabled:cursor-not-allowed disabled:bg-disabled disabled:text-fg-disabled disabled:border-line",
 ].join(" ")
@@ -16,7 +16,7 @@ export const inputVariants = cva(controlBase, {
     size: {
       s: "h-control-s px-3 text-body-m",
       m: "h-control-m px-3 text-body-m",
-      l: "h-control-l px-4 text-body-l",
+      l: "h-control-l px-3 text-body-l",
     },
   },
   defaultVariants: { size: "m" },
