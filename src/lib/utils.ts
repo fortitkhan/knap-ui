@@ -20,4 +20,4 @@ export function cn(...inputs: ClassValue[]) {
 
 /** Общее кольцо фокуса КНАП (стиль focus/ring-offset в Figma): белый зазор 2px + обводка 2px border/focus. */
 export const focusRing =
-  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus"
+  "outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus"
