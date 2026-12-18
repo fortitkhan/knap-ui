@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import * as X from "@/components/ui"
+import { Copy, Download, Pencil, Trash2 } from "lucide-react"
 import {
   Alert, Progress, Spinner, Button, Modal, ModalTrigger, ModalContent, ModalTitle, ModalDescription, ModalFooter, ModalClose,
   Drawer, DrawerTrigger, DrawerContent, DrawerTitle, DrawerDescription, Popover, PopoverTrigger, PopoverContent, PopoverTitle, PopoverDescription,
@@ -75,5 +77,72 @@ export const Окна: S = {
         </PopoverContent>
       </Popover>
     </div>
+  ),
+}
+
+export const Подтверждение: S = {
+  render: () => (
+    <X.AlertDialog>
+      <X.AlertDialogTrigger render={<Button variant="danger" />}>Удалить документ</X.AlertDialogTrigger>
+      <X.AlertDialogContent>
+        <X.AlertDialogTitle>Удалить «Договор аренды»?</X.AlertDialogTitle>
+        <X.AlertDialogDescription>Документ нельзя будет восстановить.</X.AlertDialogDescription>
+        <X.AlertDialogFooter>
+          <X.AlertDialogClose render={<Button variant="secondary" />}>Отмена</X.AlertDialogClose>
+          <X.AlertDialogClose render={<Button variant="danger" />}>Удалить</X.AlertDialogClose>
+        </X.AlertDialogFooter>
+      </X.AlertDialogContent>
+    </X.AlertDialog>
+  ),
+}
+
+export const Панели_со_всех_сторон: S = {
+  render: () => (
+    <div className="flex gap-2">
+      {(["left", "right", "top", "bottom"] as const).map((side) => (
+        <X.Sheet key={side}>
+          <X.SheetTrigger render={<Button variant="secondary" />}>{{ left: "Слева", right: "Справа", top: "Сверху", bottom: "Снизу" }[side]}</X.SheetTrigger>
+          <X.SheetContent side={side}>
+            <X.SheetTitle>Фильтры</X.SheetTitle>
+            <X.SheetDescription>Панель выезжает с выбранной стороны.</X.SheetDescription>
+          </X.SheetContent>
+        </X.Sheet>
+      ))}
+    </div>
+  ),
+}
+
+export const Карточка_при_наведении: S = {
+  render: () => (
+    <p className="text-body-m">
+      Документ проверил{" "}
+      <X.HoverCard>
+        <X.HoverCardTrigger href="#" className="font-medium text-fg-brand underline underline-offset-4">Иван Смирнов</X.HoverCardTrigger>
+        <X.HoverCardContent>
+          <div className="flex items-center gap-3">
+            <X.Avatar name="Иван Смирнов" size="l" />
+            <div className="flex flex-col"><span className="text-body-m font-medium">Иван Смирнов</span><span className="text-caption text-fg-secondary">Бухгалтер · онлайн</span></div>
+          </div>
+          <p className="text-body-m text-fg-secondary">Проверил 1 204 документа за месяц.</p>
+        </X.HoverCardContent>
+      </X.HoverCard>
+    </p>
+  ),
+}
+
+export const Меню_по_правому_клику: S = {
+  render: () => (
+    <X.ContextMenu>
+      <X.ContextMenuTrigger className="flex h-40 w-80 items-center justify-center rounded-md border-[1.5px] border-dashed border-line-subtle text-body-m text-fg-secondary">
+        Кликните правой кнопкой
+      </X.ContextMenuTrigger>
+      <X.ContextMenuContent>
+        <X.ContextMenuItem icon={<Copy />} shortcut="⌘C">Копировать</X.ContextMenuItem>
+        <X.ContextMenuItem icon={<Download />}>Скачать</X.ContextMenuItem>
+        <X.ContextMenuItem icon={<Pencil />} shortcut="F2">Переименовать</X.ContextMenuItem>
+        <X.ContextMenuSeparator />
+        <X.ContextMenuItem icon={<Trash2 />} danger>Удалить</X.ContextMenuItem>
+      </X.ContextMenuContent>
+    </X.ContextMenu>
   ),
 }

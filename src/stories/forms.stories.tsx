@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
-import { Plus, ArrowRight, Trash2, Settings } from "lucide-react"
+import { Plus, ArrowRight, Trash2, Settings, Search, Bold, Italic, List, LayoutGrid, ChevronDown } from "lucide-react"
+import * as X from "@/components/ui"
 import {
   Button, IconButton, Field, FieldLabel, FieldDescription, FieldError, Input, Textarea, Select, Combobox,
   Checkbox, RadioGroup, Radio, Switch, FileUpload, FileItem, DatePicker, Calendar,
@@ -125,6 +126,62 @@ export const ЗагрузкаФайлов: S = {
       <FileItem name="Справка_2НДФЛ.pdf" status="error" error="Файл больше 20 МБ" onRetry={() => {}} onRemove={() => {}} />
       <FileUpload onFiles={() => {}} error="Формат .exe не поддерживается" />
       <FileUpload onFiles={() => {}} disabled />
+    </div>
+  ),
+}
+
+export const Ползунок_и_число: S = {
+  render: () => (
+    <div className="flex max-w-sm flex-col gap-6">
+      <Field><FieldLabel>Сумма вычета</FieldLabel><X.Slider defaultValue={40} /></Field>
+      <Field><FieldLabel>Диапазон</FieldLabel><X.Slider defaultValue={[20, 70]} /></Field>
+      <Field><FieldLabel>Количество документов</FieldLabel><X.NumberField defaultValue={3} min={0} max={20} /></Field>
+    </div>
+  ),
+}
+
+export const Код_из_SMS: S = {
+  render: () => (
+    <div className="flex flex-col gap-2">
+      <X.Label>Код из SMS</X.Label>
+      <X.InputOTP length={6} separatorAfter={3} />
+      <p className="text-caption text-fg-secondary">Отправили на +7 900 000-00-00</p>
+    </div>
+  ),
+}
+
+export const Поле_с_дополнениями: S = {
+  render: () => (
+    <div className="flex max-w-sm flex-col gap-4">
+      <X.InputGroup><X.InputGroupAddon><Search /></X.InputGroupAddon><X.InputGroupInput placeholder="Поиск по документам" /><X.Kbd>⌘K</X.Kbd></X.InputGroup>
+      <X.InputGroup><X.InputGroupInput placeholder="0" inputMode="decimal" /><X.InputGroupAddon>₽</X.InputGroupAddon></X.InputGroup>
+      <X.InputGroup><X.InputGroupAddon>https://</X.InputGroupAddon><X.InputGroupInput placeholder="knap.ru" /><Button size="s" variant="secondary">Проверить</Button></X.InputGroup>
+      <X.NativeSelect defaultValue="">
+        <option value="" disabled>Выберите регион</option><option>Москва</option><option>Екатеринбург</option>
+      </X.NativeSelect>
+    </div>
+  ),
+}
+
+export const Переключатели_и_группы_кнопок: S = {
+  render: () => (
+    <div className="flex flex-col items-start gap-6">
+      <div className="flex gap-2">
+        <X.Toggle aria-label="Жирный"><Bold /></X.Toggle>
+        <X.Toggle aria-label="Курсив" variant="outline"><Italic /></X.Toggle>
+        <X.Toggle defaultPressed>Только мои</X.Toggle>
+      </div>
+      <X.ToggleGroup defaultValue={["list"]}>
+        <X.Toggle value="list" aria-label="Списком"><List /></X.Toggle>
+        <X.Toggle value="grid" aria-label="Плиткой"><LayoutGrid /></X.Toggle>
+      </X.ToggleGroup>
+      <X.ButtonGroup>
+        <Button variant="secondary">Скачать</Button>
+        <IconButton variant="secondary" aria-label="Другие форматы"><ChevronDown /></IconButton>
+      </X.ButtonGroup>
+      <X.ButtonGroup>
+        <Button variant="secondary" size="s">День</Button><Button variant="secondary" size="s">Неделя</Button><Button variant="secondary" size="s">Месяц</Button>
+      </X.ButtonGroup>
     </div>
   ),
 }
