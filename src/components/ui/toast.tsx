@@ -33,14 +33,14 @@ function ToastList() {
         "relative flex items-start gap-3 overflow-hidden rounded-md bg-fg py-3 pl-4 pr-2 text-fg-inverse shadow-lg",
         "before:absolute before:inset-y-0 before:left-0 before:w-1",
         toneBar[t.type ?? "info"] ?? toneBar.info,
-        "transition-[transform,opacity] duration-300 ease-standard data-starting-style:translate-y-4 data-starting-style:opacity-0 data-ending-style:opacity-0",
+        "transition-[transform,opacity] duration-slow ease-out data-starting-style:translate-y-4 data-starting-style:opacity-0 data-ending-style:opacity-0",
       )}
     >
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
         <BaseToast.Title className="text-body-m font-medium" />
         <BaseToast.Description className="text-body-m opacity-80" />
       </div>
-      <BaseToast.Close aria-label="Закрыть" className={cn("flex size-7 shrink-0 items-center justify-center rounded-sm cursor-pointer hover:bg-white/10", focusRing)}>
+      <BaseToast.Close aria-label="Закрыть" className={cn("flex size-8 shrink-0 items-center justify-center rounded-full cursor-pointer hover:bg-white/10", focusRing)}>
         <X className="size-4" />
       </BaseToast.Close>
     </BaseToast.Root>

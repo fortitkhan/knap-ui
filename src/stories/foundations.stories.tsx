@@ -9,14 +9,16 @@ const colors = [
   ["fg", "Текст основной"], ["fg-secondary", "Текст вторичный"], ["fg-tertiary", "Текст третичный"], ["fg-disabled", "Недоступно"],
   ["success-subtle", "Успех фон"], ["fg-success", "Успех текст"], ["danger-subtle", "Ошибка фон"], ["fg-danger", "Ошибка текст"],
   ["warning-subtle", "Предупреждение фон"], ["fg-warning", "Предупреждение текст"], ["info-subtle", "Инфо фон"], ["fg-info", "Инфо текст"],
-  ["subtle", "Фон секций"], ["muted", "Фон приглушённый"], ["line-input", "Граница поля"], ["line-strong", "Граница сильная"],
+  ["canvas", "Подложка #F5F5F7"], ["surface", "Поверхность"], ["tray", "Лоток"], ["track", "Трек"],
+  ["hover", "Наведение"], ["muted", "Фон приглушённый"], ["line", "Граница"], ["line-subtle", "Граница пунктир"],
+  ["line-input", "Граница поля"], ["line-input-hover", "Граница поля hover"], ["line-strong", "Граница сильная"], ["subtle", "Фон секций (старый, тёплый)"],
 ]
 
 export const Цвета: S = {
   render: () => (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
       {colors.map(([k, l]) => (
-        <div key={k} className="flex flex-col gap-1.5">
+        <div key={k} className="flex flex-col gap-2">
           <div className="h-14 rounded-md border border-line" style={{ background: `var(--color-${k})` }} />
           <span className="text-caption font-medium">{l}</span>
           <code className="text-caption text-fg-tertiary">{k}</code>
@@ -26,13 +28,26 @@ export const Цвета: S = {
   ),
 }
 
-const type = [["display", "Дисплей 44/48"], ["h1", "Заголовок 1 · 32/40"], ["h2", "Заголовок 2 · 24/30"], ["h3", "Заголовок 3 · 20/26"], ["body-l", "Текст L · 16/24"], ["body-m", "Текст M · 14/20"], ["caption", "Подпись · 12/16"]]
+const type = [
+  ["text-display font-medium", "Дисплей · 44/48, −2,5%"],
+  ["text-h1 font-medium", "Заголовок 1 · 32/40, −2%"],
+  ["text-h2 font-medium", "Заголовок 2 · 24/32, −1,5%"],
+  ["text-h3 font-medium", "Заголовок 3 · 20/28, −1%"],
+  ["text-body-l", "Текст L · 16/24"],
+  ["text-body-m", "Текст M · 14/20"],
+  ["text-body-l font-medium", "Label L · 16/24 medium"],
+  ["text-body-m font-medium", "Label M · 14/20 medium"],
+  ["text-caption font-medium", "Label S / XS · 12/16 medium"],
+  ["text-caption", "Подпись · 12/16"],
+  ["text-body-m font-medium tabular-nums", "Number M · 1 204 ₽"],
+  ["text-h3 font-medium tabular-nums", "Number L · 1 204 ₽"],
+]
 
 export const Типографика: S = {
   render: () => (
     <div className="flex flex-col gap-4">
       {type.map(([k, l]) => (
-        <p key={k} className={`text-${k} ${["display", "h1", "h2", "h3"].includes(k) ? "font-medium" : ""}`}>{l}</p>
+        <p key={l} className={k}>{l}</p>
       ))}
     </div>
   ),
@@ -41,16 +56,16 @@ export const Типографика: S = {
 export const Радиусы_и_тени: S = {
   render: () => (
     <div className="flex flex-wrap gap-6">
-      {["xs", "sm", "md", "lg", "xl", "full"].map((r) => (
-        <div key={r} className="flex flex-col items-center gap-2">
-          <div className={`size-20 border-2 border-action bg-brand-subtle rounded-${r}`} />
-          <code className="text-caption">rounded-{r}</code>
+      {[["rounded-sm", "sm · 4"], ["rounded-md", "md · 8"], ["rounded-lg", "lg · 12"], ["rounded-full", "full"]].map(([c, l]) => (
+        <div key={c} className="flex flex-col items-center gap-2">
+          <div className={`size-20 border-2 border-action bg-brand-subtle ${c}`} />
+          <code className="text-caption">{l}</code>
         </div>
       ))}
-      {["sm", "md", "lg"].map((s) => (
-        <div key={s} className="flex flex-col items-center gap-2">
-          <div className={`size-20 rounded-md bg-page shadow-${s}`} />
-          <code className="text-caption">shadow-{s}</code>
+      {[["shadow-sm", "shadow-sm"], ["shadow-md", "shadow-md"], ["shadow-lg", "shadow-lg"], ["shadow-focus-offset", "focus/ring-offset"]].map(([c, l]) => (
+        <div key={c} className="flex flex-col items-center gap-2">
+          <div className={`size-20 rounded-md bg-surface ${c}`} />
+          <code className="text-caption">{l}</code>
         </div>
       ))}
     </div>

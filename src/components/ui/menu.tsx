@@ -1,7 +1,7 @@
 import * as React from "react"
 import { Menu as BaseMenu } from "@base-ui/react/menu"
 import { cn } from "../../lib/utils"
-import { popupSurface, listItem } from "./popup"
+import { popupSurface, popupInner, listItem } from "./popup"
 
 export const Menu = BaseMenu.Root
 export const MenuTrigger = BaseMenu.Trigger
@@ -9,6 +9,7 @@ export const MenuTrigger = BaseMenu.Trigger
 /** Выпадающее меню действий. */
 export function MenuContent({
   className,
+  children,
   sideOffset = 4,
   align = "start",
   ...props
@@ -16,7 +17,9 @@ export function MenuContent({
   return (
     <BaseMenu.Portal>
       <BaseMenu.Positioner sideOffset={sideOffset} align={align} className="z-50">
-        <BaseMenu.Popup className={cn(popupSurface, "min-w-48 p-1", className)} {...props} />
+        <BaseMenu.Popup className={cn(popupSurface, "min-w-48", className)} {...props}>
+          <div className={popupInner}>{children}</div>
+        </BaseMenu.Popup>
       </BaseMenu.Positioner>
     </BaseMenu.Portal>
   )
@@ -38,5 +41,5 @@ export function MenuItem({
 }
 
 export function MenuSeparator({ className, ...props }: React.ComponentProps<typeof BaseMenu.Separator>) {
-  return <BaseMenu.Separator className={cn("my-1 h-px bg-line", className)} {...props} />
+  return <BaseMenu.Separator className={cn("-mx-1 my-1 h-px bg-line", className)} {...props} />
 }

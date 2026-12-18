@@ -1,7 +1,7 @@
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar"
 import { cn } from "../../lib/utils"
 
-const sizes = { s: "size-6 text-[10px]", m: "size-8 text-caption", l: "size-10 text-body-m" }
+const sizes = { s: "size-6 text-caption", m: "size-8 text-caption", l: "size-10 text-body-m" }
 
 /** Аватар: фото или инициалы. */
 export function Avatar({

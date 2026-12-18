@@ -4,7 +4,7 @@ import { cn } from "../../lib/utils"
 
 /** Обёртка поля: связывает подпись, контрол, подсказку и ошибку. */
 export function Field({ className, ...props }: React.ComponentProps<typeof BaseField.Root>) {
-  return <BaseField.Root className={cn("flex flex-col gap-1.5", className)} {...props} />
+  return <BaseField.Root className={cn("flex flex-col gap-2", className)} {...props} />
 }
 
 export function FieldLabel({ className, ...props }: React.ComponentProps<typeof BaseField.Label>) {
@@ -20,7 +20,7 @@ export function FieldDescription({
   className,
   ...props
 }: React.ComponentProps<typeof BaseField.Description>) {
-  return <BaseField.Description className={cn("text-caption text-fg-tertiary", className)} {...props} />
+  return <BaseField.Description className={cn("text-caption text-fg-secondary", className)} {...props} />
 }
 
 export function FieldError({ className, ...props }: React.ComponentProps<typeof BaseField.Error>) {

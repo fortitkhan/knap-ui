@@ -38,6 +38,10 @@ export const PrimitiveColorNeutral500 = "#767676"; // Минимальный с�
 export const PrimitiveColorNeutral600 = "#6b6b6b";
 export const PrimitiveColorNeutral800 = "#2d2d2d";
 export const PrimitiveColorNeutral900 = "#1e1e1e";
+export const PrimitiveColorCool50 = "#f5f5f7";
+export const PrimitiveColorCool100 = "#ebebef";
+export const PrimitiveColorCool200 = "#e0e0e6";
+export const PrimitiveColorCool300 = "#c9c9d0";
 export const SemanticColorTextPrimary = "#1e1e1e";
 export const SemanticColorTextSecondary = "#6b6b6b";
 export const SemanticColorTextTertiary = "#767676";
@@ -59,6 +63,11 @@ export const SemanticColorBgWarning = "#fff6dc";
 export const SemanticColorBgInfo = "#e8f3fc";
 export const SemanticColorBgOverlay = "#1e1e1e7a";
 export const SemanticColorBgDisabled = "#eeeef2";
+export const SemanticColorBgCanvas = "#f5f5f7"; // Подложка страницы сервисов
+export const SemanticColorBgSurface = "#ffffff"; // Карточки и поверхности поверх подложки
+export const SemanticColorBgTray = "#f5f5f7"; // Внешний слой вложенных карточек: меню, поповеры, модалки, загрузка
+export const SemanticColorBgTrack = "#ebebef"; // Дорожки сегментов и нейтральные бейджи
+export const SemanticColorBgHover = "#1e1e1e0a"; // Ховер строк и пунктов
 export const SemanticColorActionPrimary = "#7257ff";
 export const SemanticColorActionPrimaryHover = "#6142ff";
 export const SemanticColorActionPrimaryPressed = "#5533ff";
@@ -72,16 +81,17 @@ export const SemanticColorBorderStrong = "#cccccc";
 export const SemanticColorBorderBrand = "#d2c9ff";
 export const SemanticColorBorderFocus = "#7257ff";
 export const SemanticColorBorderDanger = "#e5484d";
-export const SemanticColorBorderInput = "#8c8c8c";
+export const SemanticColorBorderInput = "#e0e0e6";
+export const SemanticColorBorderInputHover = "#c9c9d0";
+export const SemanticColorBorderSubtle = "#c9c9d0"; // Пунктир зоны загрузки
+export const SemanticColorBorderRing = "#0000000f"; // Кольцо вместо рамки у карточек
 export const SemanticColorIconPrimary = "#1e1e1e";
 export const SemanticColorIconSecondary = "#6b6b6b";
 export const SemanticColorIconBrand = "#7257ff";
 export const SemanticColorIconInverse = "#ffffff";
-export const RadiusXs = "4px";
-export const RadiusSm = "8px";
-export const RadiusMd = "12px";
-export const RadiusLg = "20px"; // Кнопки и поля
-export const RadiusXl = "28px"; // Карточки
+export const RadiusSm = "4px"; // Вложенные поверхности, пункты меню, чекбокс
+export const RadiusMd = "8px"; // Кнопки, поля, меню, таблица, алерты
+export const RadiusLg = "12px"; // Карточки, модалки, дровер
 export const RadiusFull = "9999px";
 export const Space0 = "0px";
 export const Space1 = "4px";
@@ -106,7 +116,7 @@ export const TypographyDisplay = {
   fontSize: "44px",
   lineHeight: "48px",
   fontWeight: 500,
-  letterSpacing: "-0.02em",
+  letterSpacing: "-0.025em",
 }; // На сайте H1 60px, мобайл 40px
 export const TypographyH1 = {
   fontSize: "32px",
@@ -118,7 +128,7 @@ export const TypographyH2 = {
   fontSize: "24px",
   lineHeight: "32px",
   fontWeight: 500,
-  letterSpacing: "-0.02em",
+  letterSpacing: "-0.015em",
 };
 export const TypographyH3 = {
   fontSize: "20px",
@@ -174,15 +184,20 @@ export const TypographyNumberL = {
   fontFeatures: "tnum",
 };
 export const ShadowSm =
-  "0 1px 2px rgba(0,0,0,0.05), 0 6px 16px rgba(30,30,30,0.06)";
+  "0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03)";
 export const ShadowMd =
-  "0 1px 2px rgba(30,27,46,0.06), 0 8px 18px rgba(30,27,46,0.10)";
-export const ShadowFocus = "0 0 0 3px rgba(114,87,255,0.32)";
+  "0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03), 0 4px 12px rgba(0,0,0,0.04)";
 export const ShadowLg =
-  "0 4px 8px rgba(30,27,46,0.08), 0 24px 48px rgba(30,27,46,0.16)";
-export const MotionDurationFast = "120ms";
-export const MotionDurationBase = "200ms";
-export const MotionDurationSlow = "320ms";
+  "0 0 0 1px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.03), 0 12px 32px rgba(0,0,0,0.08)";
+export const ShadowFocus = "0 0 0 3px rgba(114,87,255,0.32)";
+export const ShadowFocusOffset = "0 0 0 2px #FFFFFF, 0 0 0 4px #7257FF";
+export const ShadowFocusOffsetDanger = "0 0 0 2px #FFFFFF, 0 0 0 4px #B42318";
+export const MotionDurationInstant = "100ms";
+export const MotionDurationFast = "160ms";
+export const MotionDurationBase = "240ms";
+export const MotionDurationSlow = "360ms";
 export const MotionEasingStandard = [0.2, 0, 0, 1];
+export const MotionEasingOut = [0.23, 1, 0.32, 1];
+export const MotionEasingInOut = [0.77, 0, 0.175, 1];
 export const CornerShape = "squircle"; // Сквирклы. В Figma: corner smoothing 100%. В CSS: corner-shape: squircle, где поддерживается; иначе обычное скругление
 export const CornerSmoothing = 1; // Corner smoothing в Figma (100%)

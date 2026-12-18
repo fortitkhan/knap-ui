@@ -15,7 +15,7 @@ src/styles/theme.css  — связывает токены с Tailwind и ста�
 src/components/ui/*   — компоненты (код наш, его можно менять)
 ```
 
-Цвета, радиусы, тени и шрифты нигде не пишутся вручную. Компоненты используют только классы темы: `bg-action`, `text-fg-secondary`, `border-line-input`, `rounded-lg`, `h-control-m` и т. д.
+Цвета, радиусы, тени и шрифты нигде не пишутся вручную. Компоненты используют только классы темы: `bg-action`, `text-fg-secondary`, `border-line-input`, `rounded-md`, `h-control-m` и т. д.
 
 ## Подключение в проект
 

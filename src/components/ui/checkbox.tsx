@@ -9,8 +9,8 @@ export function Checkbox({ className, ...props }: React.ComponentProps<typeof Ba
     <BaseCheckbox.Root
       data-slot="checkbox"
       className={cn(
-        "peer inline-flex size-5 shrink-0 align-middle items-center justify-center rounded-xs border border-line-input bg-page text-fg-inverse cursor-pointer transition-colors",
-        "hover:border-line-strong data-checked:border-action data-checked:bg-action data-indeterminate:border-action data-indeterminate:bg-action",
+        "peer inline-flex size-5 shrink-0 align-middle items-center justify-center rounded-sm border-[1.5px] border-line-input bg-page text-fg-inverse cursor-pointer transition-colors",
+        "hover:border-line-input-hover data-checked:border-action data-checked:bg-action data-indeterminate:border-action data-indeterminate:bg-action",
         "data-disabled:cursor-not-allowed data-disabled:border-line data-disabled:bg-disabled data-disabled:text-fg-disabled",
         "aria-invalid:border-line-danger",
         focusRing,

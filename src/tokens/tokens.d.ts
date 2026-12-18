@@ -47,6 +47,10 @@ export const PrimitiveColorNeutral500: string;
 export const PrimitiveColorNeutral600: string;
 export const PrimitiveColorNeutral800: string;
 export const PrimitiveColorNeutral900: string;
+export const PrimitiveColorCool50: string;
+export const PrimitiveColorCool100: string;
+export const PrimitiveColorCool200: string;
+export const PrimitiveColorCool300: string;
 export const SemanticColorTextPrimary: string;
 export const SemanticColorTextSecondary: string;
 export const SemanticColorTextTertiary: string;
@@ -68,6 +72,16 @@ export const SemanticColorBgWarning: string;
 export const SemanticColorBgInfo: string;
 export const SemanticColorBgOverlay: string;
 export const SemanticColorBgDisabled: string;
+/** Подложка страницы сервисов */
+export const SemanticColorBgCanvas: string;
+/** Карточки и поверхности поверх подложки */
+export const SemanticColorBgSurface: string;
+/** Внешний слой вложенных карточек: меню, поповеры, модалки, загрузка */
+export const SemanticColorBgTray: string;
+/** Дорожки сегментов и нейтральные бейджи */
+export const SemanticColorBgTrack: string;
+/** Ховер строк и пунктов */
+export const SemanticColorBgHover: string;
 export const SemanticColorActionPrimary: string;
 export const SemanticColorActionPrimaryHover: string;
 export const SemanticColorActionPrimaryPressed: string;
@@ -82,17 +96,21 @@ export const SemanticColorBorderBrand: string;
 export const SemanticColorBorderFocus: string;
 export const SemanticColorBorderDanger: string;
 export const SemanticColorBorderInput: string;
+export const SemanticColorBorderInputHover: string;
+/** Пунктир зоны загрузки */
+export const SemanticColorBorderSubtle: string;
+/** Кольцо вместо рамки у карточек */
+export const SemanticColorBorderRing: string;
 export const SemanticColorIconPrimary: string;
 export const SemanticColorIconSecondary: string;
 export const SemanticColorIconBrand: string;
 export const SemanticColorIconInverse: string;
-export const RadiusXs: string;
+/** Вложенные поверхности, пункты меню, чекбокс */
 export const RadiusSm: string;
+/** Кнопки, поля, меню, таблица, алерты */
 export const RadiusMd: string;
-/** Кнопки и поля */
+/** Карточки, модалки, дровер */
 export const RadiusLg: string;
-/** Карточки */
-export const RadiusXl: string;
 export const RadiusFull: string;
 export const Space0: string;
 export const Space1: string;
@@ -187,12 +205,17 @@ export const TypographyNumberL: {
 };
 export const ShadowSm: string;
 export const ShadowMd: string;
-export const ShadowFocus: string;
 export const ShadowLg: string;
+export const ShadowFocus: string;
+export const ShadowFocusOffset: string;
+export const ShadowFocusOffsetDanger: string;
+export const MotionDurationInstant: string;
 export const MotionDurationFast: string;
 export const MotionDurationBase: string;
 export const MotionDurationSlow: string;
 export const MotionEasingStandard: [number, number, number, number];
+export const MotionEasingOut: [number, number, number, number];
+export const MotionEasingInOut: [number, number, number, number];
 /** Сквирклы. В Figma: corner smoothing 100%. В CSS: corner-shape: squircle, где поддерживается; иначе обычное скругление */
 export const CornerShape: string;
 /** Corner smoothing в Figma (100%) */

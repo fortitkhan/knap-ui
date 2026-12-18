@@ -75,6 +75,11 @@
   --color-warning-subtle: var(--knap-semantic-color-bg-warning);
   --color-info-subtle: var(--knap-semantic-color-bg-info);
   --color-overlay: var(--knap-semantic-color-bg-overlay);
+  --color-canvas: var(--knap-semantic-color-bg-canvas);
+  --color-surface: var(--knap-semantic-color-bg-surface);
+  --color-tray: var(--knap-semantic-color-bg-tray);
+  --color-track: var(--knap-semantic-color-bg-track);
+  --color-hover: var(--knap-semantic-color-bg-hover);
   --color-disabled: var(--knap-semantic-color-bg-disabled);
 
   /* КНАП: действия */
@@ -94,16 +99,19 @@
   --color-line-focus: var(--knap-semantic-color-border-focus);
   --color-line-danger: var(--knap-semantic-color-border-danger);
   --color-line-input: var(--knap-semantic-color-border-input);
+  --color-line-input-hover: var(--knap-semantic-color-border-input-hover);
+  --color-line-subtle: var(--knap-semantic-color-border-subtle);
+  --color-line-ring: var(--knap-semantic-color-border-ring);
   --color-icon: var(--knap-semantic-color-icon-primary);
   --color-icon-secondary: var(--knap-semantic-color-icon-secondary);
   --color-icon-brand: var(--knap-semantic-color-icon-brand);
+  --color-icon-inverse: var(--knap-semantic-color-icon-inverse);
 
-  /* Радиусы 4/8/12/20/28/full */
-  --radius-xs: var(--knap-radius-xs);
+  /* Радиусы 4/8/12/full (как в Figma: radius/sm, md, lg, full) */
   --radius-sm: var(--knap-radius-sm);
   --radius-md: var(--knap-radius-md);
   --radius-lg: var(--knap-radius-lg);
-  --radius-xl: var(--knap-radius-xl);
+  --radius-full: var(--knap-radius-full);
 
   /* Высоты контролов */
   --spacing-control-s: var(--knap-size-control-s);
@@ -115,9 +123,13 @@
   --shadow-md: var(--knap-shadow-md);
   --shadow-lg: var(--knap-shadow-lg);
   --shadow-focus: var(--knap-shadow-focus);
+  --shadow-focus-offset: var(--knap-shadow-focus-offset);
+  --shadow-focus-offset-danger: var(--knap-shadow-focus-offset-danger);
 
   /* Движение */
   --ease-standard: var(--knap-motion-easing-standard);
+  --ease-out: var(--knap-motion-easing-out);
+  --ease-in-out: var(--knap-motion-easing-in-out);
   --default-transition-duration: var(--knap-motion-duration-fast);
   --default-transition-timing-function: var(--knap-motion-easing-standard);
 
@@ -136,6 +148,26 @@
   --text-h1--line-height: 40px;
   --text-display: 44px;
   --text-display--line-height: 48px;
+
+  /* Трекинг заголовков (как стили display/h1/h2/h3 в Figma) */
+  --text-h3--letter-spacing: -0.01em;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h1--letter-spacing: -0.02em;
+  --text-display--letter-spacing: -0.025em;
+}
+
+/* Длительности движения: duration-instant / fast / base / slow (100/160/240/360 мс) */
+@utility duration-instant {
+  transition-duration: var(--knap-motion-duration-instant);
+}
+@utility duration-fast {
+  transition-duration: var(--knap-motion-duration-fast);
+}
+@utility duration-base {
+  transition-duration: var(--knap-motion-duration-base);
+}
+@utility duration-slow {
+  transition-duration: var(--knap-motion-duration-slow);
 }
 
 @layer base {
@@ -163,8 +195,9 @@
  */
 @supports (corner-shape: squircle) {
   @layer base {
-    .rounded-xs, .rounded-sm, .rounded-md, .rounded-lg, .rounded-xl,
-    [class*="rounded-xs"], [class*="rounded-sm"], [class*="rounded-md"], [class*="rounded-lg"], [class*="rounded-xl"] {
+    .rounded-sm, .rounded-md, .rounded-lg,
+    [class*="rounded-sm"], [class*="rounded-md"], [class*="rounded-lg"],
+    [class*="rounded-t-"], [class*="rounded-b-"], [class*="rounded-l-"], [class*="rounded-r-"] {
       corner-shape: var(--knap-corner-shape);
     }
   }

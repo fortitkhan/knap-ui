@@ -2,7 +2,7 @@ import { Combobox as BaseCombobox } from "@base-ui/react/combobox"
 import { Check, ChevronDown, X } from "lucide-react"
 import { cn } from "../../lib/utils"
 import { inputVariants } from "./input"
-import { popupSurface, listItem } from "./popup"
+import { popupSurface, popupInner, listItem } from "./popup"
 
 export type ComboboxItem = { value: string; label: string }
 
@@ -41,19 +41,19 @@ export function Combobox({
           className={cn(inputVariants({ size }), "pr-16")}
         />
         <div className="absolute inset-y-0 right-1 flex items-center text-icon-secondary">
-          <BaseCombobox.Clear aria-label="Очистить" className="flex size-7 items-center justify-center rounded-sm cursor-pointer hover:bg-action-secondary">
+          <BaseCombobox.Clear aria-label="Очистить" className="flex size-8 items-center justify-center rounded-full cursor-pointer hover:bg-hover">
             <X className="size-4" />
           </BaseCombobox.Clear>
-          <BaseCombobox.Trigger aria-label="Открыть список" className="flex size-7 items-center justify-center rounded-sm cursor-pointer hover:bg-action-secondary">
+          <BaseCombobox.Trigger aria-label="Открыть список" className="flex size-8 items-center justify-center rounded-full cursor-pointer hover:bg-hover">
             <ChevronDown className="size-4" />
           </BaseCombobox.Trigger>
         </div>
       </BaseCombobox.InputGroup>
       <BaseCombobox.Portal>
         <BaseCombobox.Positioner sideOffset={4} className="z-50">
-          <BaseCombobox.Popup className={cn(popupSurface, "w-[var(--anchor-width)] p-1")}>
-            <BaseCombobox.Empty className="px-3 py-2 text-body-m text-fg-tertiary empty:hidden">{emptyText}</BaseCombobox.Empty>
-            <BaseCombobox.List className="max-h-[min(20rem,var(--available-height))] overflow-y-auto">
+          <BaseCombobox.Popup className={cn(popupSurface, "w-[var(--anchor-width)]")}>
+            <BaseCombobox.Empty className={cn(popupInner, "px-3 py-2 text-body-m text-fg-tertiary empty:hidden")}>{emptyText}</BaseCombobox.Empty>
+            <BaseCombobox.List className={cn(popupInner, "max-h-[min(20rem,var(--available-height))] overflow-y-auto empty:hidden")}>
               {(item: ComboboxItem) => (
                 <BaseCombobox.Item key={item.value} value={item} className={cn(listItem, "pr-8")}>
                   {item.label}

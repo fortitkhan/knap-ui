@@ -8,7 +8,7 @@ function range(page: number, total: number): (number | "…")[] {
   return [1, "…", page - 1, page, page + 1, "…", total]
 }
 
-const item = cn("flex size-control-s items-center justify-center rounded-sm text-body-m cursor-pointer hover:bg-action-secondary disabled:cursor-not-allowed disabled:text-fg-disabled disabled:hover:bg-transparent", focusRing)
+const item = cn("flex size-control-s items-center justify-center rounded-full text-body-m tabular-nums cursor-pointer hover:bg-hover disabled:cursor-not-allowed disabled:text-fg-disabled disabled:hover:bg-transparent", focusRing)
 
 /** Постраничная навигация. page начинается с 1. */
 export function Pagination({ page, total, onPageChange, className }: { page: number; total: number; onPageChange: (p: number) => void; className?: string }) {
@@ -26,7 +26,7 @@ export function Pagination({ page, total, onPageChange, className }: { page: num
             type="button"
             aria-current={p === page ? "page" : undefined}
             onClick={() => onPageChange(p)}
-            className={cn(item, p === page && "bg-brand-subtle font-medium text-fg-brand hover:bg-brand-subtle")}
+            className={cn(item, p === page && "bg-action font-medium text-fg-inverse hover:bg-action-hover")}
           >
             {p}
           </button>

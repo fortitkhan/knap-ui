@@ -13,8 +13,8 @@ export function Radio({ className, ...props }: React.ComponentProps<typeof BaseR
     <BaseRadio.Root
       data-slot="radio"
       className={cn(
-        "inline-flex size-5 shrink-0 align-middle items-center justify-center rounded-full border border-line-input bg-page cursor-pointer transition-colors",
-        "hover:border-line-strong data-checked:border-action data-checked:bg-action",
+        "inline-flex size-5 shrink-0 align-middle items-center justify-center rounded-full border-[1.5px] border-line-input bg-page cursor-pointer transition-colors",
+        "hover:border-line-input-hover data-checked:border-action data-checked:bg-action",
         "data-disabled:cursor-not-allowed data-disabled:border-line data-disabled:bg-disabled",
         focusRing,
         className,
