@@ -21,7 +21,7 @@ export function Calendar({ className, classNames, ...props }: DayPickerProps) {
         weekday: "w-9 text-caption font-normal text-fg-tertiary capitalize",
         week: "mt-1 flex",
         day: "size-9 p-0 text-center text-body-m",
-        day_button: "size-9 rounded-full border border-transparent cursor-pointer hover:bg-hover outline-none focus-visible:outline-2 focus-visible:outline-line-focus",
+        day_button: "size-9 rounded-full border border-transparent cursor-pointer hover:bg-hover outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-line-focus",
         today: "font-medium text-fg-brand [&>button]:border-line-focus",
         selected: "[&>button]:bg-action [&>button]:text-fg-inverse [&>button]:hover:bg-action-hover",
         outside: "text-fg-disabled",
