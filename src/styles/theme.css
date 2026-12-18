@@ -30,7 +30,7 @@
   --radius: var(--knap-radius-md);
 }
 
-@theme inline {
+@theme inline static {
   --font-sans: var(--knap-font-family-base);
 
   /* shadcn */
