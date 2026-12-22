@@ -200,6 +200,27 @@
   }
 }
 
+/* PageLoader: цвет проходит по логотипу слева направо, появление с задержкой 300 мс */
+@keyframes knap-page-loader-in {
+  from { opacity: 0; }
+}
+@keyframes knap-page-loader-scan {
+  0% { clip-path: inset(0 100% 0 0); }
+  45%, 55% { clip-path: inset(0); }
+  100% { clip-path: inset(0 0 0 100%); }
+}
+.knap-page-loader {
+  animation: knap-page-loader-in var(--knap-motion-duration-base) var(--knap-motion-easing-out) 300ms both;
+}
+.knap-page-loader-scan {
+  animation: knap-page-loader-scan 2.4s var(--knap-motion-easing-in-out) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .knap-page-loader-scan {
+    animation: none;
+  }
+}
+
 /*
  * Сквирклы (сглаженные углы, как corner smoothing 100% в Figma).
  * Работает в браузерах с поддержкой corner-shape; в остальных — обычное скругление.
