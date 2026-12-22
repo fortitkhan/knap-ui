@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import * as X from "@/components/ui"
 import { Copy, Download, Pencil, Trash2 } from "lucide-react"
 import {
-  Alert, Progress, Spinner, Button, Modal, ModalTrigger, ModalContent, ModalTitle, ModalDescription, ModalFooter, ModalClose,
+  Alert, Progress, Spinner, PageLoader, Button, Modal, ModalTrigger, ModalContent, ModalTitle, ModalDescription, ModalFooter, ModalClose,
   Drawer, DrawerTrigger, DrawerContent, DrawerTitle, DrawerDescription, Popover, PopoverTrigger, PopoverContent, PopoverTitle, PopoverDescription,
   useToast, Field, FieldLabel, Input,
 } from "@/components/ui"
@@ -42,6 +42,16 @@ export const Прогресс: S = {
       <Progress value={100} tone="success" label="Готово" />
       <Progress value={null} label="Обработка" />
       <Spinner />
+    </div>
+  ),
+}
+
+export const ЗагрузкаСтраницы: S = {
+  name: "Загрузка страницы",
+  render: () => (
+    <div className="grid gap-4">
+      <PageLoader />
+      <PageLoader size="m" label="Загрузка раздела" />
     </div>
   ),
 }
