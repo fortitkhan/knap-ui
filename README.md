@@ -64,7 +64,7 @@ import { Button, Field, FieldLabel, Input, DataTable, Badge } from "@knap/ui"
 | Группа | Компоненты |
 |---|---|
 | Формы | Button, IconButton, ButtonGroup, Toggle, ToggleGroup, Field, Label, Input, InputGroup, InputOTP, NumberField, Textarea, Select, NativeSelect, Combobox, Checkbox, RadioGroup/Radio, Switch, Slider, FileUpload, FileItem, DatePicker, Calendar |
-| Данные | DataTable (TanStack Table), Table*, Pagination, Badge, Tag, Avatar, Tooltip, Skeleton, EmptyState, Menu, Chart (Recharts) |
+| Данные | DataTable (TanStack Table), Table*, Pagination, Badge, Tag, Avatar, Tooltip, Skeleton, EmptyState, Menu, Chart (Recharts), PeriodRibbon |
 | Навигация | Link, Tabs, Breadcrumbs, Stepper, Sidebar, Header, Logo, NavigationMenu, Menubar, Command / CommandDialog (⌘K) |
 | Обратная связь и оверлеи | Alert, Toast (useToast), Progress, Spinner, Modal, AlertDialog, Drawer, Sheet, Popover, HoverCard, ContextMenu |
 | Контент | Card, Accordion, Collapsible, Item, Separator, ScrollArea, AspectRatio, Resizable, Carousel (Embla), Kbd, CodeBlock, типографика (H1–H3, Text, Lead, Blockquote, InlineCode…) |
