@@ -1,4 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import {
+  MenuArchiveIcon, MenuChatIcon, MenuHelpIcon, MenuHouseIcon,
+  MenuLedgerIcon, MenuPhoneIcon, MenuSettingsIcon, MenuStatsIcon,
+} from "../components/ui"
 
 const meta: Meta = { title: "Основы" }
 export default meta
@@ -66,6 +70,31 @@ export const Радиусы_и_тени: S = {
         <div key={c} className="flex flex-col items-center gap-2">
           <div className={`size-20 rounded-md bg-surface ${c}`} />
           <code className="text-caption">{l}</code>
+        </div>
+      ))}
+    </div>
+  ),
+}
+
+const menuIcons = [
+  [MenuHouseIcon, "Главная", "MenuHouseIcon"], [MenuLedgerIcon, "Проводки", "MenuLedgerIcon"],
+  [MenuArchiveIcon, "Архив", "MenuArchiveIcon"], [MenuChatIcon, "Чат", "MenuChatIcon"],
+  [MenuStatsIcon, "Статистика", "MenuStatsIcon"], [MenuSettingsIcon, "Настройки", "MenuSettingsIcon"],
+  [MenuHelpIcon, "Помощь", "MenuHelpIcon"], [MenuPhoneIcon, "Телефон", "MenuPhoneIcon"],
+] as const
+
+export const Значки_меню: S = {
+  render: () => (
+    <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+      {menuIcons.map(([Icon, l, k]) => (
+        <div key={k} className="flex flex-col gap-2">
+          <div className="flex items-end gap-4 text-fg-secondary">
+            <Icon className="size-12" />
+            <Icon />
+            <Icon className="text-action" />
+          </div>
+          <span className="text-caption font-medium">{l}</span>
+          <code className="text-caption text-fg-tertiary">{k}</code>
         </div>
       ))}
     </div>

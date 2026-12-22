@@ -68,6 +68,7 @@ import { Button, Field, FieldLabel, Input, DataTable, Badge } from "@knap/ui"
 | Навигация | Link, Tabs, Breadcrumbs, Stepper, Sidebar, Header, Logo, NavigationMenu, Menubar, Command / CommandDialog (⌘K) |
 | Обратная связь и оверлеи | Alert, Toast (useToast), Progress, Spinner, PageLoader, Modal, AlertDialog, Drawer, Sheet, Popover, HoverCard, ContextMenu |
 | Контент | Card, Accordion, Collapsible, Item, Separator, ScrollArea, AspectRatio, Resizable, Carousel (Embla), Kbd, CodeBlock, типографика (H1–H3, Text, Lead, Blockquote, InlineCode…) |
+| Значки меню | MenuHouseIcon, MenuLedgerIcon, MenuArchiveIcon, MenuChatIcon, MenuStatsIcon, MenuSettingsIcon, MenuHelpIcon, MenuPhoneIcon |
 | Чат | Message, Bubble, MessageScroller, Marker, Attachment, Trace, Questionnaire |
 
 Размеры контролов: `s` = 32 px, `m` = 40 px (сервисы), `l` = 44 px (сайт).
@@ -76,6 +77,7 @@ import { Button, Field, FieldLabel, Input, DataTable, Badge } from "@knap/ui"
 
 - Доступность: WCAG 2.2 AA. Storybook проверяет каждую историю аддоном a11y.
 - Зелёный цвет — только «успех».
+- Иконки Lucide. Исключение: разделы бокового меню кабинета, там свои сплошные значки `Menu*Icon` (18 px, `currentColor`).
 - `IconButton` требует `aria-label`.
 - Анимации отключаются при `prefers-reduced-motion`.
 - Сквирклы: в Figma corner smoothing 60%, в CSS `corner-shape` (токен `corner.shape`). Где браузер не поддерживает, остаётся обычное скругление. Кнопки и `rounded-full` не затрагиваются.
