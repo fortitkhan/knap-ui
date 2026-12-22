@@ -115,3 +115,17 @@ function PeriodDemo({ withData = true }: { withData?: boolean }) {
 export const ЛентаПериода: S = { render: () => <PeriodDemo /> }
 
 export const ЛентаПериодаБезДанных: S = { render: () => <PeriodDemo withData={false} /> }
+
+/** Клиент начал работать 9 декабря: лента показывает только декабрь. */
+function NewClientDemo() {
+  const start = new Date(2026, 11, 9)
+  const presets = [{ label: "Платёжный период", period: { from: start, to: today } }]
+  const [period, setPeriod] = useState<Period>(presets[0].period)
+  return (
+    <div className="-m-4 bg-canvas p-4">
+      <PeriodRibbon value={period} onChange={setPeriod} data={byDay} presets={presets} min={start} max={today} />
+    </div>
+  )
+}
+
+export const ЛентаПериодаНовыйКлиент: S = { render: () => <NewClientDemo /> }

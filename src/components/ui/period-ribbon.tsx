@@ -29,7 +29,7 @@ export interface PeriodRibbonProps {
   data?: { date: Date; value: number }[]
   /** Быстрый выбор справа от названия периода. */
   presets?: PeriodPreset[]
-  /** Первый доступный день. */
+  /** Первый доступный день, например дата первого документа. Если истории меньше года, лента короче. */
   min?: Date
   /** Последний доступный день, по умолчанию сегодня. */
   max?: Date
@@ -74,7 +74,7 @@ export function PeriodRibbon({
   const plotRef = React.useRef<HTMLDivElement>(null)
   const drag = React.useRef<Drag | null>(null)
   const latest = React.useRef(value)
-  const [months, setMonths] = React.useState(12)
+  const [capacity, setCapacity] = React.useState(12)
 
   const [now] = React.useState(() => new Date())
   const today = startOfDay(max ?? now)
@@ -83,11 +83,14 @@ export function PeriodRibbon({
 
   // На узком экране год не помещается: показываем полгода.
   React.useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => setMonths(entry.contentRect.width < 600 ? 6 : 12))
+    const observer = new ResizeObserver(([entry]) => setCapacity(entry.contentRect.width < 600 ? 6 : 12))
     observer.observe(rootRef.current!)
     return () => observer.disconnect()
   }, [])
 
+  // У нового клиента показываем только прожитые месяцы, без пустого года.
+  const history = first ? Math.max(1, differenceInCalendarMonths(today, first) + 1) : Infinity
+  const months = Math.min(capacity, history)
   const start = addMonths(lastMonth, 1 - months)
   const total = differenceInCalendarDays(addMonths(lastMonth, 1), start)
   const indexOf = (d: Date) => differenceInCalendarDays(d, start)
@@ -221,14 +224,14 @@ export function PeriodRibbon({
               {p.label}
             </button>
           ))}
-          <div className="flex">
+          {history > capacity && <div className="flex">
             <IconButton variant="ghost" size="s" aria-label="Показать более ранние месяцы" disabled={!!first && start <= first} onClick={() => setLastMonth(addMonths(lastMonth, -months))}>
               <ChevronLeft />
             </IconButton>
             <IconButton variant="ghost" size="s" aria-label="Показать более поздние месяцы" disabled={lastMonth >= startOfMonth(today)} onClick={() => setLastMonth(minDate([addMonths(lastMonth, months), startOfMonth(today)]))}>
               <ChevronRight />
             </IconButton>
-          </div>
+          </div>}
         </div>
       </div>
 
