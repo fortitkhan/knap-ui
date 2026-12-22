@@ -4,7 +4,7 @@ import { useState } from "react"
 import { FileSearch, MoreHorizontal, Download, Pencil, Trash2 } from "lucide-react"
 import {
   DataTable, Badge, Tag, Avatar, Skeleton, EmptyState, Pagination, Button, IconButton, Tooltip,
-  Menu, MenuTrigger, MenuContent, MenuItem, MenuSeparator,
+  Menu, MenuTrigger, MenuContent, MenuItem, MenuSeparator, PeriodRibbon, type Period,
 } from "@/components/ui"
 
 const meta: Meta = { title: "Данные" }
@@ -88,3 +88,44 @@ export const Загрузка: S = {
     </div>
   ),
 }
+
+const today = new Date(2026, 11, 22)
+/** Пример: по воскресеньям пусто, в конце месяца документов больше. */
+const byDay = Array.from({ length: 720 }, (_, i) => {
+  const date = new Date(2026, 11, 22 - i)
+  const noise = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1
+  const weekend = date.getDay() === 0 ? 0 : date.getDay() === 6 ? 0.25 : 1
+  return { date, value: Math.round(noise * weekend * (date.getDate() > 24 ? 24 : 14)) }
+})
+const periods = [
+  { label: "Платёжный период", period: { from: new Date(2026, 11, 2), to: today } },
+  { label: "Предыдущий", period: { from: new Date(2026, 10, 2), to: new Date(2026, 11, 1) } },
+  { label: "2026 год", period: { from: new Date(2026, 0, 1), to: today } },
+]
+
+function PeriodDemo({ withData = true }: { withData?: boolean }) {
+  const [period, setPeriod] = useState<Period>(periods[0].period)
+  return (
+    <div className="-m-4 bg-canvas p-4">
+      <PeriodRibbon value={period} onChange={setPeriod} data={withData ? byDay : undefined} presets={periods} min={new Date(2025, 0, 1)} max={today} />
+    </div>
+  )
+}
+
+export const ЛентаПериода: S = { render: () => <PeriodDemo /> }
+
+export const ЛентаПериодаБезДанных: S = { render: () => <PeriodDemo withData={false} /> }
+
+/** Клиент начал работать 9 декабря: лента показывает только декабрь. */
+function NewClientDemo() {
+  const start = new Date(2026, 11, 9)
+  const presets = [{ label: "Платёжный период", period: { from: start, to: today } }]
+  const [period, setPeriod] = useState<Period>(presets[0].period)
+  return (
+    <div className="-m-4 bg-canvas p-4">
+      <PeriodRibbon value={period} onChange={setPeriod} data={byDay} presets={presets} min={start} max={today} />
+    </div>
+  )
+}
+
+export const ЛентаПериодаНовыйКлиент: S = { render: () => <NewClientDemo /> }
